@@ -44,7 +44,7 @@ Exercise 0.1 — React 19 createRoot, TS Strict & Auth Hygiene (p.7; p.23)
 - [x] EX0.1-06 — feat(ex0): implement accessible native auth dialogs
   - Replace obsolete center elements and unassociated inputs with semantic layout and native dialog; use useId plus label htmlFor; accessible name, focus handling, Escape/close behavior and keyboard navigation.
   - Accept: all fields labelled, dialog opens/closes by keyboard, focus restores, no obsolete center tag or clickable nonsemantic controls.
-- [ ] EX0.1-07 — refactor(ex0): submit validated auth forms semantically
+- [x] EX0.1-07 — refactor(ex0): submit validated auth forms semantically
   - Move login/register handlers to form onSubmit; submit buttons, loading guards, field errors and failure handling. Avoid duplicate requests; retain existing auth behavior.
   - Accept: Enter submits once, invalid fields block requests, failed requests show usable feedback and reset loading.
 - [ ] EX0.1-08 — test(ex0): cover strict auth and dialog regressions
@@ -123,3 +123,5 @@ Total	Eight sub-exercises	55
 - EX0.1-05: Stable auth service instantiated outside render; useSession subscribes only on auth identity, cleans up and ignores stale callbacks. StrictMode typing regression passed with one live subscription and zero after unmount. Vitest runner established early for useful regression verification. Strict typecheck includes tests. Typecheck, 1 test and production build passed. Previous commit: 3949248. Current task commit is recorded in Git history and the next progress entry.
 
 - EX0.1-06: Native controlled dialog, useId labels, semantic account navigation, Escape handling, close button and focus restoration implemented with responsive CSS. Typecheck, 3 unit tests and production build passed. jsdom dialog methods are explicitly polyfilled; actual browser keyboard/focus assertions belong to ex3. Form submission intentionally remains disabled until EX0.1-07. Previous commit: 3409259. Current task commit is recorded in Git history and the next progress entry.
+
+- EX0.1-07: Native FormData/onSubmit validate before auth, preserve passwords, associate field errors, guard duplicates synchronously and expose pending/failure states; Google sign-in and logout retained. Fixed TypeScript narrowing before commit. Typecheck, 5 tests including Enter/double-submit/failure and production build passed. No real credentials submitted. Previous commit: 6f3ba57. Current task commit is recorded in Git history and the next progress entry.

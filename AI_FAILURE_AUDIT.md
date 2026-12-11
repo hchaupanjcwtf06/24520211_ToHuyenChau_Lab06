@@ -25,3 +25,11 @@ For each actual implementation failure, record date, exact prompt/context, fault
 - Root cause: runtime array validation does not narrow each optional config property from `string | undefined` to string. Typecheck failed with TS2769 before any commit or live request.
 - Fix: Zod safeParse validates and infers all required config strings; only parsed.data reaches initializeApp. Invalid configuration raises a sanitized message without echoing values. Strict flags remain enabled.
 - Remediation commit: 3949248; typecheck and production build passed before committing.
+
+## 2026-12-11 — Registration result structural narrowing
+
+- Prompt/context: EX0.1-07 routes a validated form to login or register without unsafe casts.
+- Faulty snippet: `'username' in result.data ? auth.register(result.data) : auth.login(result.data)`.
+- Root cause: TypeScript reduced the structurally overlapping schema result to credentials; an `in` check alone leaves the extra property unknown. TS2345 blocked the commit.
+- Fix: explicitly check `typeof data.username === 'string'` and construct the typed registration object. No strict flags disabled or any casts added.
+- Remediation commit/test: pending EX0.1-07 checks and commit.
