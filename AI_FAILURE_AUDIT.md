@@ -86,3 +86,7 @@ For each actual implementation failure, record date, exact prompt/context, fault
 - Initial approval tests passed the complete proposal into a strict {id,digest} input. Two tests failed on extra keys before reaching the intended guard. Corrected the fixture calls to the exact public contract, retaining strict schemas.
 - During code review removed a redundant descriptor write before testing; positioned writing is required after readFile advances the file offset.
 - Remediation and actual rerun results are recorded in EX2.2-03 execution log; commit hash follows in the next task entry.
+
+## 2026-12-11 — Browser fixture module resolution
+
+- EX2.2-04 initially included Vite browser JSX under the QA NodeNext configuration, causing TS2835 extension diagnostics. Browser and Node modules need different resolution modes. Added a strict Bundler fixture configuration and made the package typecheck run both configurations; no source is silently excluded from checking. Typecheck and actual headless Playwright MCP tests passed (8 QA tests total).
