@@ -43,3 +43,20 @@ For each actual implementation failure, record date, exact prompt/context, fault
 - Remediation commit/results: 1811d9e; strict typecheck, 13 ex1 tests and production build passed.
 
 - Related migration typecheck caught `allowed_formats: params.allowed_formats` widening to string while the signed browser contract requires literal `jpg,png,webp` (TS2322). Fixed by declaring that immutable parameter as a literal with `as const`; no unsafe cast or relaxed strict flag. Verify with the migration checks below.
+
+## 2026-12-11 — Truncated JPEG segment header
+
+- Prompt/context: EX1.2-08 security regression review of EX1.2-07 byte validation.
+- Faulty snippet: after skipping FF fill bytes, `buffer.readUInt16BE(offset)` ran without checking that two bytes remained.
+- Root cause: a 20-byte malformed JPEG ending in a scan marker advanced offset to 20, throwing RangeError instead of the intended HTTP 400.
+- Bug-first result: `vitest run tests/image-bytes.test.ts` failed 1 of 3 tests; expected HttpError, received ERR_OUT_OF_RANGE.
+- Fix: reject the marker when `offset + 2 > buffer.length` before reading its length. Maintain the regression test; no malformed content is persisted.
+- Remediation hash/results: pending EX1.2-08 full checks.
+
+## 2026-12-11 — Overstrict live Cloudinary fixture byte assertion
+
+- Prompt/context: student configured Cloudinary; EX1.2-08 ran a real signed multipart upload and provider resource lookup.
+- Faulty snippet: `asset.bytes !== bytes.length` treated any provider processing as failure.
+- Observed result: the 68-byte input was returned as a 67-byte PNG; the live check failed and cleanup succeeded. No real upload success was claimed from that failed run.
+- Fix: verify public ID, positive actual provider size <=5 MiB and PNG format, then compare the authenticated resource lookup's bytes to the upload response's bytes. This verifies the actual stored asset rather than assuming byte-preserving processing.
+- Rerun: real signed upload, authenticated resource verification and temporary asset cleanup all passed. Remediation hash will be EX1.2-08.

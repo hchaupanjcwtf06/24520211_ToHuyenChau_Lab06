@@ -22,7 +22,7 @@ function jpeg(buffer: Buffer) {
     if (buffer[offset++] !== 255) return false;
     while (buffer[offset] === 255) offset++;
     const marker = buffer[offset++];
-    if (marker === undefined || marker === 217) return false;
+    if (marker === undefined || marker === 217 || offset + 2 > buffer.length) return false;
     const size = buffer.readUInt16BE(offset);
     if (size < 2 || offset + size > buffer.length) return false;
     if ([192, 193, 194, 195, 197, 198, 199, 201, 202, 203, 205, 206, 207].includes(marker)) {

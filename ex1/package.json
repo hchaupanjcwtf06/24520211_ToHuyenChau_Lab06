@@ -8,6 +8,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:db": "node --env-file-if-exists=.env scripts/test-db.mjs",
+    "check:cloudinary": "node --env-file-if-exists=.env --import tsx scripts/check-cloudinary.ts",
     "build": "tsc --noEmit && vite build"
   },
   "dependencies": {
