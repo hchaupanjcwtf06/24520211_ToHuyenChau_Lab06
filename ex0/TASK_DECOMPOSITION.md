@@ -60,7 +60,7 @@ Exercise 0.2 — Native FormData, Stable Keys & Delta Feed Sync (p.8; p.23)
 - [x] EX0.2-03 — fix(ex0): stabilize post rendering and semantic actions
   - Apply key={post._id} at map site, remove console.log JSX branches, replace clickable post__option divs with native buttons, accessible names and aria-pressed for toggles.
   - Accept: zero missing-key warnings, keyboard actions work, accessible names and toggle states reflect reality.
-- [ ] EX0.2-04 — feat(ex0): merge realtime feed deltas without refetch
+- [x] EX0.2-04 — feat(ex0): merge realtime feed deltas without refetch
   - Implement useSocialFeed/usePusherDelta with typed initial posts, subscribe posts/inserted, parse raw event using PostSchema.safeParse, functional setPosts(prev => duplicate ? prev : [doc,...prev]). Avoid full GET /posts on event; coordinate initial fetch with deltas so late response cannot overwrite new posts.
   - Accept: new event prepends once, duplicate _id does not rerender unnecessarily or duplicate cards, invalid event ignored, no event-driven refetch.
 - [ ] EX0.2-05 — fix(ex0): clean up Pusher feed subscriptions
@@ -133,3 +133,5 @@ Total	Eight sub-exercises	55
 - EX0.2-02: Strict PostSchema validates all six fields, HTTP(S) URLs and ISO datetimes; initial API list and unknown deltas use safe runtime validation. Typecheck, 13 tests and production build passed, including malformed URLs/dates/missing identity rejection. Real feed API is implemented in ex1; current request failures will be surfaced by the hook. Previous commit: d59fa9a. Current task commit is recorded in Git history and the next progress entry.
 
 - EX0.2-03: PostList keys cards by canonical _id; native labelled buttons expose aria-pressed; no console JSX or clickable divs. Reorder regression preserves local toggle state with zero console warnings. Typecheck, 14 tests and production build passed. Local reactions explicitly described as page-local; no fake persisted reaction API. Previous commit: b14de39. Current task commit is recorded in Git history and the next progress entry.
+
+- EX0.2-04: useSocialFeed validates unknown deltas, prepends via functional state and returns identical array for duplicate IDs; late initial snapshots merge with existing deltas. App renders hook status/errors/cards. Typecheck, 15 tests and build passed. Controlled late-GET/event test proves one GET and no lost or duplicate post. Production Pusher adapter follows EX0.2-05. Previous commit: ed808ea. Current task commit is recorded in Git history and the next progress entry.

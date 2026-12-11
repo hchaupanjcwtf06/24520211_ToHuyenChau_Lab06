@@ -4,9 +4,15 @@ import { useState } from 'react';
 import { AuthDialog } from './auth/AuthDialog';
 import './styles.css';
 import { PostList } from './feed/PostList';
+import { createFeedApi } from './feed/api';
+import { useSocialFeed } from './feed/useSocialFeed';
+import type { FeedServices } from './feed/useSocialFeed';
 
-export function App({ auth }: { auth: AuthService }) {
+const initialFeed: FeedServices = { load: createFeedApi() };
+
+export function App({ auth, feed = initialFeed }: { auth: AuthService; feed?: FeedServices }) {
   const session = useSession(auth);
+  const timeline = useSocialFeed(feed);
   const [mode, setMode] = useState<'login' | 'register' | null>(null);
   const [accountError, setAccountError] = useState<string | null>(null);
   const [signingOut, setSigningOut] = useState(false);
@@ -28,7 +34,10 @@ export function App({ auth }: { auth: AuthService }) {
       : <p>{session.user ? `Xin chào, ${session.user.displayName ?? session.user.email ?? 'bạn'}` : 'Bạn chưa đăng nhập.'}</p>}
     {session.error && <p role="alert">{session.error}</p>}
     {accountError && <p role="alert">{accountError}</p>}
-    <PostList posts={[]} />
+    {timeline.loading && <p role="status">Đang tải bảng tin…</p>}
+    {timeline.error && <p role="alert">{timeline.error}</p>}
+    {!feed.subscribe && <p>Chưa cấu hình cập nhật trực tiếp.</p>}
+    <PostList posts={timeline.posts} />
     <AuthDialog key={mode ?? 'closed'} auth={auth} open={mode !== null} mode={mode ?? 'login'} onClose={() => setMode(null)} />
   </main></>;
 }
