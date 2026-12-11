@@ -51,7 +51,7 @@ Exercise 0.1 — React 19 createRoot, TS Strict & Auth Hygiene (p.7; p.23)
   - Add tests for schema failures, subscription counts, cleanup, repeated typing, submit/error/keyboard flows. Add placeholder env example and ignore rules if absent (separate commit if substantial).
   - Accept: tests actually run; no real credentials or screenshot artifacts.
 Exercise 0.2 — Native FormData, Stable Keys & Delta Feed Sync (p.8; p.23)
-- [ ] EX0.2-01 — fix(ex0): replace browser form-data dependency
+- [x] EX0.2-01 — fix(ex0): replace browser form-data dependency
   - Remove Node-only form-data imports from client, use native FormData for multipart operations and let browser set Content-Type boundary. Correct postDat typo with consistent typed variable; remove unused dependency only if no server consumer.
   - Accept: browser bundle builds, multipart body is valid, no ReferenceError or manual multipart boundary.
 - [ ] EX0.2-02 — feat(ex0): define strict post runtime contract
@@ -127,3 +127,5 @@ Total	Eight sub-exercises	55
 - EX0.1-07: Native FormData/onSubmit validate before auth, preserve passwords, associate field errors, guard duplicates synchronously and expose pending/failure states; Google sign-in and logout retained. Fixed TypeScript narrowing before commit. Typecheck, 5 tests including Enter/double-submit/failure and production build passed. No real credentials submitted. Previous commit: 6f3ba57. Current task commit is recorded in Git history and the next progress entry.
 
 - EX0.1-08: Added distinct Firebase factory reuse/missing-config/token/registration tests, schema identity rejection and whitespace checks, and explicit missing-root regression. Existing listener/dialog/submit tests retained. Strict typecheck, 11 Vitest tests and production build passed. Firebase calls mocked; no cloud/OAuth success claimed. Placeholder env and ignore rules established earlier, not counted twice. Previous commit: 8644979. Current task commit is recorded in Git history and the next progress entry.
+
+- EX0.2-01: Audited reference/new manifests: no Node form-data dependency or postDat typo existed. Added typed postData native multipart boundary with authenticated, abortable status-checked requests; shared JSON response parser for upcoming feed. Typecheck, 12 tests and build passed; multipart test confirms no manual Content-Type. Native auth FormData remains in use. Previous commit: 80611ef. Current task commit is recorded in Git history and the next progress entry.
