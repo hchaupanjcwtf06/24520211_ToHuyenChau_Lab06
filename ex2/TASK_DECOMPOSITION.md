@@ -51,7 +51,7 @@ Exercise 2.1 — Custom MCP Server v2 (p.13; p.26; p.28)
   - Run actual local MCP client initialize/list/call over stdio and HTTP; test invalid inputs, structuredContent/outputSchema, secret redaction, path escapes, bad origin and process survival. Keep transport tests deterministic.
   - Accept: real protocol tests pass, no mock-only claim of protocol compliance.
 Exercise 2.2 — ToolLoopAgent, Playwright MCP & DevTools MCP (p.14; p.27)
-- [ ] EX2.2-01 — feat(ex2): connect QA agent to custom MCP tools
+- [x] EX2.2-01 — feat(ex2): connect QA agent to custom MCP tools
   - Use verified AI SDK ToolLoopAgent and MCP client adapter; discover typed tools, map read-only operations, set server-only model credentials and model config, close MCP clients after run. Treat tool output as data.
   - Accept: agent can call real inspection tools with validated arguments; missing model credentials produce explicit blocker.
 - [ ] EX2.2-02 — feat(ex2): enforce bounded QA agent iteration
@@ -129,3 +129,5 @@ Total	Eight sub-exercises	55
 - EX2.1-07: Actual v2 createMcpHandler plus compatible Node adapter 2.1.2 serves loopback only with exact Host/full Origin validation, CLI missing-Origin policy and 32 KiB buffering cap. Typecheck, real HTTP origin/frame test and all previous tests/build passed. Fixed unavailable adapter version assumption, strict IncomingMessage view, and raw test handling of legitimate Streamable HTTP SSE frames. No legacy SSE transport. Previous commit: ae2ea26. Current task commit is recorded in Git history and the next progress entry.
 
 - EX2.1-08: Real SDK Client initializes/lists/calls spawned compiled stdio server and loopback Streamable HTTP, validates all output schemas, planted JSX findings, redacted source, path denial and recovery after errors. Existing invalid-input/junction/env/origin tests retained. Strict typecheck, build and full MCP suite passed; no mock-only protocol claim. Previous commit: 806a8e9. Current task commit is recorded in Git history and the next progress entry.
+
+- EX2.2-01: AI SDK 7.1.4 ToolLoopAgent discovers four annotated read-only MCP tools, validates loopback URL and closes clients. Real HTTP MCP call with controlled model plus missing-config blocker tests passed (2 tests); QA typecheck/build and separate strict MCP typecheck passed. Student approved exactOptionalPropertyTypes=false only for QA; strict and library checking remain enabled. Real Gemini key/model generation independently returned HTTP 200. Library compatibility failure and reverted trials documented in root audit. Previous commit: 9dc4e59. Current task commit is recorded in Git history and the next progress entry.

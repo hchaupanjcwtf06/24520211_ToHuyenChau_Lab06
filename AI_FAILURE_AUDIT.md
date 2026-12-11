@@ -2,6 +2,13 @@
 
 This journal contains actual failures observed while implementing Lab06. It does not copy failures from Lab 5 or fabricate mistakes to meet a quota. Dates use Asia/Saigon.
 
+## 2026-12-11 — AI SDK declaration compatibility
+
+- Context: EX2.2-01 initially inherited `exactOptionalPropertyTypes: true` with AI SDK 7.1.4. Library declarations failed with TS2344/TS2416; trying SDK 6 and TypeScript 7 did not resolve them. TypeScript 7 also lacks the compiler API used by the JSX inspection tool. Those trials were reverted to SDK 7 and TypeScript 5.9.3.
+- Resolution: student explicitly approved disabling only this additional flag in outer ex2. Retain `strict: true`, `skipLibCheck: false`, and every other check; separate MCP/web/API configurations retain the additional flag. Added the actual missing `@types/json-schema` declarations rather than using an untyped ambient module. No suppression or `any` introduced.
+- A documentation patch initially used an invalid audit context and was rejected without applying it; reapplied using the existing heading/text.
+- Checks/remediation: recorded in EX2.2-01 execution log; hash follows in the next task entry.
+
 ## 2026-12-11 — Baseline
 
 No implementation failures observed yet. No cloud, OAuth, model or hosted CI verification has run.

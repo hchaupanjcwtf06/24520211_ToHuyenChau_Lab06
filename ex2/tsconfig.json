@@ -1,0 +1,5 @@
+{
+  "extends": "../ex0/tsconfig.json",
+  "compilerOptions": { "module": "NodeNext", "moduleResolution": "NodeNext", "types": ["node"], "exactOptionalPropertyTypes": false },
+  "include": ["src", "tests", "vitest.config.ts"]
+}
