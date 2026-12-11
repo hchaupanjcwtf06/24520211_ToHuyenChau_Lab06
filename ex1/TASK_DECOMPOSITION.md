@@ -45,7 +45,7 @@ Exercise 1.1 — Replacing legacy GridFS with presigned storage (p.10; pp.24–2
   - After storage success, authenticated JSON POST /api/v2/posts with caption and server-issued CDN pointer; derive identity server-side. Validate server response, merge canonical post by _id, coordinate with Pusher delta. Do not introduce bonus offline/idempotency machinery.
   - Accept: no binary in post payload; failed PUT never triggers POST; failed POST is surfaced; duplicate broadcast does not duplicate UI. Integration depends on EX1.2 backend tasks.
 Exercise 1.2 — Express 5 Signing API & Multer security (p.11; p.25; p.33)
-- [ ] EX1.2-01 — refactor(ex1): modernize Express and Mongoose async pipeline
+- [x] EX1.2-01 — refactor(ex1): modernize Express and Mongoose async pipeline
   - Align Express 5/Mongoose 8; use one shared connection, remove error-first callbacks and obsolete flags; centralized error middleware maps validation errors to 400, unexpected errors to sanitized 500. Use native async rejection propagation.
   - Accept: no legacy callbacks/flags, rejected route promises reach middleware, no unhandled rejection.
 - [ ] EX1.2-02 — feat(ex1): enforce Firebase Bearer authentication
@@ -120,3 +120,5 @@ Total	Eight sub-exercises	55
 - EX1.1-04: Reusable useId-labelled FilePicker enforces JPEG/PNG/WebP and positive size up to exactly 5,242,880 bytes, exposes errors and disabled state, clears invalid selection before signing. Typecheck, all ex1 tests and build passed; boundary/zero/oversize/unsupported/label checks included. Limit follows explicit student clarification. Previous commit: 79b6f81. Current task commit is recorded in Git history and the next progress entry.
 
 - EX1.1-05: Raw File XHR PUT uses signed Content-Type, actual progress events, HTTP failure handling and AbortSignal; accessible upload form has labelled file/caption/progress and cancellation/finally reset. Typecheck, all ex1 tests and build passed including raw body/progress/500/abort. Full pipeline waits for backend tasks before EX1.1-06. Cloud PUT remains unverified pending configuration. Previous commit: 7556081. Current task commit is recorded in Git history and the next progress entry.
+
+- EX1.2-01: Express 5.3.0 and Mongoose 8.24.13 shared connection, bounded JSON and centralized sanitized errors implemented using Lab5 patterns. Async rejection/validation/malformed JSON tests, strict typecheck and production build passed. No obsolete flags/callbacks. SECURITY BLOCKER: npm audit reports vulnerable transitive MongoDB driver; awaiting student decision on mandated Mongoose 8 versus patched 9.13.4. No live database connection attempted. Previous commit: 2cf6b85. Current task commit is recorded in Git history and the next progress entry.
