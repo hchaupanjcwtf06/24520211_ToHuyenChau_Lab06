@@ -21,6 +21,8 @@ From this repository root, use Node 24 and `npm.cmd ci`. Never install inside th
 
 `npm.cmd run lint` checks active JavaScript/TypeScript with zero warnings allowed. Run it before each subsequent task commit. Do not disable rules to bypass a failure; fixture defects encoded as strings are intentional test data.
 
+`npm.cmd test` runs all four unit/API/QA/MCP packages sequentially with at most two workers per package and isolated files/mocks. Real provider/model/DB probes remain explicit commands. Missing tests must fail, never use passWithNoTests.
+
 | Workspace | Checks | Local entry |
 | --- | --- | --- |
 | ex0 | `npm.cmd run typecheck -w ex0`, `npm.cmd test -w ex0`, `npm.cmd run build -w ex0` | `npm.cmd run dev -w ex0` (5173) |

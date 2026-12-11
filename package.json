@@ -15,7 +15,8 @@
     "dev": "npm run dev -w ex0",
     "build": "npm run build --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces",
-    "lint": "eslint . --max-warnings 0"
+    "lint": "eslint . --max-warnings 0",
+    "test": "npm run test -w ex0 -w ex1 -w ex2 -w @lab06/mcp-audit-server"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
