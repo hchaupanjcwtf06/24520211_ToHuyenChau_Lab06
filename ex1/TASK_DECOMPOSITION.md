@@ -29,7 +29,7 @@ Exercise 1.1 — Replacing legacy GridFS with presigned storage (p.10; pp.24–2
 - [x] EX1.1-01 — refactor(ex1): remove legacy media storage paths
   - Audit GridFS dependencies/imports, local-file media routes, dead Heroku endpoints and duplicate Mongo connections. Replace obsolete upload entry with a migration-safe direct-upload boundary; preserve existing metadata, do not delete stored data.
   - Accept: no forbidden active dependencies or endpoints; existing non-media routes work; legacy data limitations documented.
-- [ ] EX1.1-02 — feat(ex1): configure server-only object storage client
+- [x] EX1.1-02 — feat(ex1): configure server-only object storage client
   - Configure R2/S3 client using server env endpoint, bucket, credentials, CDN base URL and region; placeholders only in env example. For existing Cloudinary use signed provider adapter. Configure exact permitted app origin for bucket CORS in setup notes.
   - Accept: missing env fails safely; client bundle has no signing secret; storage adapter is testable without cloud.
 - [ ] EX1.1-03 — feat(ex1): implement typed client signing request
@@ -112,3 +112,5 @@ Total	Eight sub-exercises	55
 - Commit tracking: each completed task records its commit in a later progress update (a commit cannot contain its own hash). Git history is authoritative.
 
 - EX1.1-01: Audited Lab5: no GridFS/Heroku paths existed to remove; local video/reel metadata is preserved read-only. New ex1 workspace reuses Lab06 auth/feed and defines metadata/signing boundary with agreed 5 MiB size. No binary proxy or duplicate Mongo connection introduced. Typecheck, shared auth/feed tests and production build passed. No legacy data deleted. Previous commit: 9750a7b. Current task commit is recorded in Git history and the next progress entry.
+
+- EX1.1-02: AWS modular S3/R2 adapter uses server-only validated config, signed Content-Type, 120s expiry, HEAD and bounded-avatar storage methods; no signing imports in client. Strict typecheck, real local AWS signature tests with synthetic keys and production build passed. Exact-origin CORS setup documented. Real bucket/CORS/PUT verification BLOCKED pending student storage configuration. Previous commit: b9a8fb2. Current task commit is recorded in Git history and the next progress entry.
