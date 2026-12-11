@@ -63,7 +63,7 @@ Exercise 0.2 — Native FormData, Stable Keys & Delta Feed Sync (p.8; p.23)
 - [x] EX0.2-04 — feat(ex0): merge realtime feed deltas without refetch
   - Implement useSocialFeed/usePusherDelta with typed initial posts, subscribe posts/inserted, parse raw event using PostSchema.safeParse, functional setPosts(prev => duplicate ? prev : [doc,...prev]). Avoid full GET /posts on event; coordinate initial fetch with deltas so late response cannot overwrite new posts.
   - Accept: new event prepends once, duplicate _id does not rerender unnecessarily or duplicate cards, invalid event ignored, no event-driven refetch.
-- [ ] EX0.2-05 — fix(ex0): clean up Pusher feed subscriptions
+- [x] EX0.2-05 — fix(ex0): clean up Pusher feed subscriptions
   - Use env public key/cluster, stable effect dependencies, channel.unbind_all(), unsubscribe('posts'), disconnect on unmount; cancel stale fetch via AbortController if applicable. Preserve other Lab 5 sockets separately.
   - Accept: repeated mounts/unmounts and StrictMode leave no leaked feed sockets/listeners; receiving events never reconnects.
 - [ ] EX0.2-06 — test(ex0): verify feed deduplication and browser request failures
@@ -135,3 +135,5 @@ Total	Eight sub-exercises	55
 - EX0.2-03: PostList keys cards by canonical _id; native labelled buttons expose aria-pressed; no console JSX or clickable divs. Reorder regression preserves local toggle state with zero console warnings. Typecheck, 14 tests and production build passed. Local reactions explicitly described as page-local; no fake persisted reaction API. Previous commit: b14de39. Current task commit is recorded in Git history and the next progress entry.
 
 - EX0.2-04: useSocialFeed validates unknown deltas, prepends via functional state and returns identical array for duplicate IDs; late initial snapshots merge with existing deltas. App renders hook status/errors/cards. Typecheck, 15 tests and build passed. Controlled late-GET/event test proves one GET and no lost or duplicate post. Production Pusher adapter follows EX0.2-05. Previous commit: ed808ea. Current task commit is recorded in Git history and the next progress entry.
+
+- EX0.2-05: Pusher-js adapter uses public env, TLS posts/inserted subscription, unbind_all/unsubscribe/disconnect; hook aborts initial GET and ignores stale callbacks. Stable services instantiated outside render. Vite proxies API to loopback port 3006. Typecheck, 16 tests and build passed; StrictMode verifies one live socket, zero after unmount and no event reconnect. Real provider broadcast not yet verified. Previous commit: eccdca5. Current task commit is recorded in Git history and the next progress entry.
