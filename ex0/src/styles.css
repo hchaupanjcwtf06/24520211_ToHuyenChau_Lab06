@@ -1,0 +1,25 @@
+:root { font-family: system-ui, -apple-system, sans-serif; color: #24342e; background: #f4f3ed; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; min-height: 44px; border: 1px solid #c6d1c9; border-radius: .7rem; padding: .65rem 1rem; background: #fff; color: #24342e; }
+button:hover { background: #edf3ed; }
+button:disabled { cursor: wait; opacity: .6; }
+:focus-visible { outline: 3px solid #386d50; outline-offset: 3px; }
+main { width: min(100% - 2rem, 1080px); margin: 0 auto; padding: 2rem 0 4rem; }
+.page-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-bottom: 2rem; border-bottom: 1px solid #d5ddd5; }
+.eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #526c5b; }
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.04em; margin: .5rem 0; }
+nav { display: flex; flex-wrap: wrap; gap: .75rem; }
+dialog { width: min(100% - 2rem, 440px); padding: 1.5rem; border: 1px solid #c6d1c9; border-radius: 1.2rem; color: inherit; }
+dialog::backdrop { background: #172c23a6; }
+.dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+form { display: grid; gap: .65rem; }
+label { font-weight: 600; margin-top: .4rem; }
+input, textarea { width: 100%; border: 1px solid #83948a; border-radius: .55rem; padding: .75rem; color: inherit; background: #fff; }
+form > button[type=submit] { background: #244e38; color: #fff; margin-top: .75rem; }
+[role=alert], .field-error { color: #932e27; }
+.field-error { margin: 0; font-size: .9rem; }
+.skip-link { position: absolute; top: -100px; left: 1rem; background: white; padding: .75rem; }
+.skip-link:focus { top: 1rem; }
+@media (prefers-reduced-motion: no-preference) { button { transition: background .15s; } }

@@ -41,7 +41,7 @@ Exercise 0.1 — React 19 createRoot, TS Strict & Auth Hygiene (p.7; p.23)
 - [x] EX0.1-05 — fix(ex0): isolate auth subscription from form keystrokes
   - Subscribe once using onAuthStateChanged with stable dependencies, return unsubscribe; separate username/form state from auth state. Handle auth initialization, signed-in/out, and errors without duplicate listeners.
   - Accept: typing username repeatedly creates no new subscription, unmount cleans up, StrictMode leaves exactly one live subscription after settling.
-- [ ] EX0.1-06 — feat(ex0): implement accessible native auth dialogs
+- [x] EX0.1-06 — feat(ex0): implement accessible native auth dialogs
   - Replace obsolete center elements and unassociated inputs with semantic layout and native dialog; use useId plus label htmlFor; accessible name, focus handling, Escape/close behavior and keyboard navigation.
   - Accept: all fields labelled, dialog opens/closes by keyboard, focus restores, no obsolete center tag or clickable nonsemantic controls.
 - [ ] EX0.1-07 — refactor(ex0): submit validated auth forms semantically
@@ -121,3 +121,5 @@ Total	Eight sub-exercises	55
 - EX0.1-04: Firebase 13.5.0 modular AuthService reuses one named app, supports credentials and preserved Google auth, guards token access. Zod validates missing configuration without echoing values; typecheck/build passed after fixing strict narrowing. Public reference config lives only in ignored ex0/.env. Real login has not run. Mock factory tests follow in EX0.1-08. Previous commit: caba537. Current task commit is recorded in Git history and the next progress entry.
 
 - EX0.1-05: Stable auth service instantiated outside render; useSession subscribes only on auth identity, cleans up and ignores stale callbacks. StrictMode typing regression passed with one live subscription and zero after unmount. Vitest runner established early for useful regression verification. Strict typecheck includes tests. Typecheck, 1 test and production build passed. Previous commit: 3949248. Current task commit is recorded in Git history and the next progress entry.
+
+- EX0.1-06: Native controlled dialog, useId labels, semantic account navigation, Escape handling, close button and focus restoration implemented with responsive CSS. Typecheck, 3 unit tests and production build passed. jsdom dialog methods are explicitly polyfilled; actual browser keyboard/focus assertions belong to ex3. Form submission intentionally remains disabled until EX0.1-07. Previous commit: 3409259. Current task commit is recorded in Git history and the next progress entry.
