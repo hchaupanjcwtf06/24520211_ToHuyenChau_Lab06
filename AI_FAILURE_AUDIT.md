@@ -32,4 +32,4 @@ For each actual implementation failure, record date, exact prompt/context, fault
 - Faulty snippet: `'username' in result.data ? auth.register(result.data) : auth.login(result.data)`.
 - Root cause: TypeScript reduced the structurally overlapping schema result to credentials; an `in` check alone leaves the extra property unknown. TS2345 blocked the commit.
 - Fix: explicitly check `typeof data.username === 'string'` and construct the typed registration object. No strict flags disabled or any casts added.
-- Remediation commit/test: pending EX0.1-07 checks and commit.
+- Remediation commit/test: 8644979; strict typecheck, five Vitest tests and production build passed.

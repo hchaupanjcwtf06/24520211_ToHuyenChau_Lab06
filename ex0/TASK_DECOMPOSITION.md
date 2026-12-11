@@ -47,7 +47,7 @@ Exercise 0.1 — React 19 createRoot, TS Strict & Auth Hygiene (p.7; p.23)
 - [x] EX0.1-07 — refactor(ex0): submit validated auth forms semantically
   - Move login/register handlers to form onSubmit; submit buttons, loading guards, field errors and failure handling. Avoid duplicate requests; retain existing auth behavior.
   - Accept: Enter submits once, invalid fields block requests, failed requests show usable feedback and reset loading.
-- [ ] EX0.1-08 — test(ex0): cover strict auth and dialog regressions
+- [x] EX0.1-08 — test(ex0): cover strict auth and dialog regressions
   - Add tests for schema failures, subscription counts, cleanup, repeated typing, submit/error/keyboard flows. Add placeholder env example and ignore rules if absent (separate commit if substantial).
   - Accept: tests actually run; no real credentials or screenshot artifacts.
 Exercise 0.2 — Native FormData, Stable Keys & Delta Feed Sync (p.8; p.23)
@@ -125,3 +125,5 @@ Total	Eight sub-exercises	55
 - EX0.1-06: Native controlled dialog, useId labels, semantic account navigation, Escape handling, close button and focus restoration implemented with responsive CSS. Typecheck, 3 unit tests and production build passed. jsdom dialog methods are explicitly polyfilled; actual browser keyboard/focus assertions belong to ex3. Form submission intentionally remains disabled until EX0.1-07. Previous commit: 3409259. Current task commit is recorded in Git history and the next progress entry.
 
 - EX0.1-07: Native FormData/onSubmit validate before auth, preserve passwords, associate field errors, guard duplicates synchronously and expose pending/failure states; Google sign-in and logout retained. Fixed TypeScript narrowing before commit. Typecheck, 5 tests including Enter/double-submit/failure and production build passed. No real credentials submitted. Previous commit: 6f3ba57. Current task commit is recorded in Git history and the next progress entry.
+
+- EX0.1-08: Added distinct Firebase factory reuse/missing-config/token/registration tests, schema identity rejection and whitespace checks, and explicit missing-root regression. Existing listener/dialog/submit tests retained. Strict typecheck, 11 Vitest tests and production build passed. Firebase calls mocked; no cloud/OAuth success claimed. Placeholder env and ignore rules established earlier, not counted twice. Previous commit: 8644979. Current task commit is recorded in Git history and the next progress entry.
