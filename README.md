@@ -21,4 +21,6 @@ From the repository root, run `npm.cmd ci`, `npm.cmd run dev` (ex0 on loopback p
 
 ex0 consumes `GET /api/v2/posts` and Pusher `posts/inserted`. Vite proxies `/api` to `127.0.0.1:3006` (ex1 API). Incoming valid deltas prepend in arrival order as prescribed; IDs deduplicate without replacing canonical cards. A late initial snapshot only fills missing posts. Reactions are local UI toggles. No existing Lab 5 chat sockets are altered.
 
+ex1 runs with `npm.cmd run dev -w ex1` on port 5174; typecheck/build use `-w ex1`. It reuses ex0's auth/feed rather than duplicating implementations. Reference audit found local Lab 5 reel media, not GridFS or dead Heroku endpoints. Those read-only files and databases are preserved. Lab06's new media boundary permits image signing JSON, direct object-store binary PUT and metadata JSON only; old local video URLs are not automatically valid signed media. The agreed maximum is 5 MiB (5,242,880 bytes) on both client and API.
+
 Cloud verification requires independently configured Firebase, Pusher, MongoDB and R2/S3; AI integrations require model credentials. No real-service success has been established. See [AI_FAILURE_AUDIT.md](AI_FAILURE_AUDIT.md) for actual AI failures and [AGENTS.md](AGENTS.md) for working rules.

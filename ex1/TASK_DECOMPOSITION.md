@@ -26,7 +26,7 @@ Contract decisions and ambiguities
 8. Supporting contracts use alternate names useSocialFeed / usePusherDelta, MediaUpload / ImageUpload. Reuse one implementation with consistent naming, not duplicated hooks or sockets.
 Exercise 1 — Direct storage and backend security (14 planned commits)
 Exercise 1.1 — Replacing legacy GridFS with presigned storage (p.10; pp.24–25)
-- [ ] EX1.1-01 — refactor(ex1): remove legacy media storage paths
+- [x] EX1.1-01 — refactor(ex1): remove legacy media storage paths
   - Audit GridFS dependencies/imports, local-file media routes, dead Heroku endpoints and duplicate Mongo connections. Replace obsolete upload entry with a migration-safe direct-upload boundary; preserve existing metadata, do not delete stored data.
   - Accept: no forbidden active dependencies or endpoints; existing non-media routes work; legacy data limitations documented.
 - [ ] EX1.1-02 — feat(ex1): configure server-only object storage client
@@ -110,3 +110,5 @@ Total	Eight sub-exercises	55
 - Planning: extracted verbatim exercise tasks and shared contracts from task.md. No implementation completed.
 - Baseline: initial workspace had only task.md. Student supplied Lab05_24520211 as a strictly read-only, Git-excluded reference. Read manifests and relevant auth/session/realtime/API/database sources; do not run writing commands in that directory. Planning commit: e2e5d27. Root governance and shared journal established before implementation (EX3.1-01/11 remain partial until final commands/results exist).
 - Commit tracking: each completed task records its commit in a later progress update (a commit cannot contain its own hash). Git history is authoritative.
+
+- EX1.1-01: Audited Lab5: no GridFS/Heroku paths existed to remove; local video/reel metadata is preserved read-only. New ex1 workspace reuses Lab06 auth/feed and defines metadata/signing boundary with agreed 5 MiB size. No binary proxy or duplicate Mongo connection introduced. Typecheck, shared auth/feed tests and production build passed. No legacy data deleted. Previous commit: 9750a7b. Current task commit is recorded in Git history and the next progress entry.
