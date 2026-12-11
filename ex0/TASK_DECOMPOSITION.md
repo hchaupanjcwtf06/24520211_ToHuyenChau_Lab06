@@ -57,7 +57,7 @@ Exercise 0.2 — Native FormData, Stable Keys & Delta Feed Sync (p.8; p.23)
 - [x] EX0.2-02 — feat(ex0): define strict post runtime contract
   - Define PostSchema with _id, authorUid, username, caption, mediaUrl URL, createdAt ISO datetime; infer Post type, validate initial API collection and unknown event payloads.
   - Accept: valid payload accepted, invalid URL/date/missing fields rejected gracefully, no unsafe casts.
-- [ ] EX0.2-03 — fix(ex0): stabilize post rendering and semantic actions
+- [x] EX0.2-03 — fix(ex0): stabilize post rendering and semantic actions
   - Apply key={post._id} at map site, remove console.log JSX branches, replace clickable post__option divs with native buttons, accessible names and aria-pressed for toggles.
   - Accept: zero missing-key warnings, keyboard actions work, accessible names and toggle states reflect reality.
 - [ ] EX0.2-04 — feat(ex0): merge realtime feed deltas without refetch
@@ -131,3 +131,5 @@ Total	Eight sub-exercises	55
 - EX0.2-01: Audited reference/new manifests: no Node form-data dependency or postDat typo existed. Added typed postData native multipart boundary with authenticated, abortable status-checked requests; shared JSON response parser for upcoming feed. Typecheck, 12 tests and build passed; multipart test confirms no manual Content-Type. Native auth FormData remains in use. Previous commit: 80611ef. Current task commit is recorded in Git history and the next progress entry.
 
 - EX0.2-02: Strict PostSchema validates all six fields, HTTP(S) URLs and ISO datetimes; initial API list and unknown deltas use safe runtime validation. Typecheck, 13 tests and production build passed, including malformed URLs/dates/missing identity rejection. Real feed API is implemented in ex1; current request failures will be surfaced by the hook. Previous commit: d59fa9a. Current task commit is recorded in Git history and the next progress entry.
+
+- EX0.2-03: PostList keys cards by canonical _id; native labelled buttons expose aria-pressed; no console JSX or clickable divs. Reorder regression preserves local toggle state with zero console warnings. Typecheck, 14 tests and production build passed. Local reactions explicitly described as page-local; no fake persisted reaction API. Previous commit: b14de39. Current task commit is recorded in Git history and the next progress entry.

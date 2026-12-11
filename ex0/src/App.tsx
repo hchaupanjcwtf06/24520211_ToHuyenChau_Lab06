@@ -3,6 +3,7 @@ import { useSession } from './auth/useSession';
 import { useState } from 'react';
 import { AuthDialog } from './auth/AuthDialog';
 import './styles.css';
+import { PostList } from './feed/PostList';
 
 export function App({ auth }: { auth: AuthService }) {
   const session = useSession(auth);
@@ -27,6 +28,7 @@ export function App({ auth }: { auth: AuthService }) {
       : <p>{session.user ? `Xin chào, ${session.user.displayName ?? session.user.email ?? 'bạn'}` : 'Bạn chưa đăng nhập.'}</p>}
     {session.error && <p role="alert">{session.error}</p>}
     {accountError && <p role="alert">{accountError}</p>}
+    <PostList posts={[]} />
     <AuthDialog key={mode ?? 'closed'} auth={auth} open={mode !== null} mode={mode ?? 'login'} onClose={() => setMode(null)} />
   </main></>;
 }
