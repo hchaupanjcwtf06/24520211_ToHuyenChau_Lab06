@@ -26,7 +26,7 @@ Contract decisions and ambiguities
 8. Supporting contracts use alternate names useSocialFeed / usePusherDelta, MediaUpload / ImageUpload. Reuse one implementation with consistent naming, not duplicated hooks or sockets.
 Exercise 3 — Governance, CI and career readiness (12 planned commits)
 Exercise 3.1 — AGENTS.md standard & verification CI gates (p.15; p.27; p.33)
-- [ ] EX3.1-01 — docs(ex3): establish root AGENTS governance contract
+- [x] EX3.1-01 — docs(ex3): establish root AGENTS governance contract
   - Create/update AGENTS.md at root: actual setup, approved stack, code style, test commands, boundaries, PR/commit rules, prohibited legacy patterns, secrets, approval and loop limits. Establish initial minimal rules before EX0 if missing, then finalize here.
   - Accept: commands match package scripts; no fabricated paths or credentials; nearest-file precedence explained.
 - [ ] EX3.1-02 — docs(ex3): scope agent rules for monorepo packages
@@ -105,3 +105,5 @@ Total	Eight sub-exercises	55
 - Planning: extracted verbatim exercise tasks and shared contracts from task.md. No implementation completed.
 - Baseline: initial workspace had only task.md. Student supplied Lab05_24520211 as a strictly read-only, Git-excluded reference. Read manifests and relevant auth/session/realtime/API/database sources; do not run writing commands in that directory. Planning commit: e2e5d27. Root governance and shared journal established before implementation (EX3.1-01/11 remain partial until final commands/results exist).
 - Commit tracking: each completed task records its commit in a later progress update (a commit cannot contain its own hash). Git history is authoritative.
+
+- EX3.1-01: Finalized root governance with actual workspace setup/check commands, typed/runtime/semantic conventions, prohibited legacy patterns, API/storage boundaries, approved QA-only compiler exception, dependency blocker, exact patch approval and review ownership. Verified all referenced package check scripts exist and diff check passed. Initial minimal governance was established before EX0; this is its substantive finalization, counted once. Previous commit: a9b56d3. Current task commit is recorded in Git history and the next progress entry.
