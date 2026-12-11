@@ -24,4 +24,4 @@ For each actual implementation failure, record date, exact prompt/context, fault
 - Faulty snippet: `if (Object.values(config).some(value => !value?.trim())) throw ...; initializeApp(config, 'lab06')`.
 - Root cause: runtime array validation does not narrow each optional config property from `string | undefined` to string. Typecheck failed with TS2769 before any commit or live request.
 - Fix: Zod safeParse validates and infers all required config strings; only parsed.data reaches initializeApp. Invalid configuration raises a sanitized message without echoing values. Strict flags remain enabled.
-- Remediation commit: pending EX0.1-04; rerun typecheck/build before committing and record the hash in the next task entry.
+- Remediation commit: 3949248; typecheck and production build passed before committing.

@@ -38,7 +38,7 @@ Exercise 0.1 — React 19 createRoot, TS Strict & Auth Hygiene (p.7; p.23)
 - [x] EX0.1-04 — refactor(ex0): migrate Firebase to modular SDK
   - Reuse one Firebase app/auth instance via initializeApp/getAuth and modular sign-in/register/sign-out APIs used by existing UI. Read public Firebase configuration from Vite env; no v8 namespaces.
   - Accept: initialization is stable across imports; auth calls compile; no hardcoded credentials; missing config produces clear error without leaking values.
-- [ ] EX0.1-05 — fix(ex0): isolate auth subscription from form keystrokes
+- [x] EX0.1-05 — fix(ex0): isolate auth subscription from form keystrokes
   - Subscribe once using onAuthStateChanged with stable dependencies, return unsubscribe; separate username/form state from auth state. Handle auth initialization, signed-in/out, and errors without duplicate listeners.
   - Accept: typing username repeatedly creates no new subscription, unmount cleans up, StrictMode leaves exactly one live subscription after settling.
 - [ ] EX0.1-06 — feat(ex0): implement accessible native auth dialogs
@@ -119,3 +119,5 @@ Total	Eight sub-exercises	55
 - EX0.1-03: Zod 4.6.7 strict credential/registration schemas and field-error mapping implemented. Four Node assertions passed for valid credentials, password whitespace preservation, invalid fields and registration. Typecheck/build passed. Requests will use this guard in EX0.1-07. EX0.1-02 remediation hash: d6a5b68. Previous commit: d6a5b68. Current task commit is recorded in Git history and the next progress entry.
 
 - EX0.1-04: Firebase 13.5.0 modular AuthService reuses one named app, supports credentials and preserved Google auth, guards token access. Zod validates missing configuration without echoing values; typecheck/build passed after fixing strict narrowing. Public reference config lives only in ignored ex0/.env. Real login has not run. Mock factory tests follow in EX0.1-08. Previous commit: caba537. Current task commit is recorded in Git history and the next progress entry.
+
+- EX0.1-05: Stable auth service instantiated outside render; useSession subscribes only on auth identity, cleans up and ignores stale callbacks. StrictMode typing regression passed with one live subscription and zero after unmount. Vitest runner established early for useful regression verification. Strict typecheck includes tests. Typecheck, 1 test and production build passed. Previous commit: 3949248. Current task commit is recorded in Git history and the next progress entry.
