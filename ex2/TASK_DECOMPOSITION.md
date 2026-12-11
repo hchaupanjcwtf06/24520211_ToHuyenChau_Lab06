@@ -57,7 +57,7 @@ Exercise 2.2 — ToolLoopAgent, Playwright MCP & DevTools MCP (p.14; p.27)
 - [x] EX2.2-02 — feat(ex2): enforce bounded QA agent iteration
   - Configure explicit stopWhen predicate with exercise profile 20 and evaluated default 15 (see contract decision); impose timeout/abort as additional guard. Never use deprecated maxSteps or unbounded retries.
   - Accept: deterministic repeating-tool test stops at each limit, cancellation ends loop, no calls beyond ceiling.
-- [ ] EX2.2-03 — feat(ex2): gate all patch writes behind developer approval
+- [x] EX2.2-03 — feat(ex2): gate all patch writes behind developer approval
   - Implement applyPatch proposal with scoped unified diff, validate paths and allowed changes, explicit toolApproval user-approval or verified SDK equivalent before disk writes. Bind approval to exact diff; denial, timeout, changed payload or absent approval fail closed. No shell execution or autonomous Git push.
   - Accept: denied/pending action changes zero files; approved exact patch changes only allowed files; traversal rejected; no direct tool bypass.
 - [ ] EX2.2-04 — feat(ex2): integrate Playwright MCP accessibility inspection
@@ -133,3 +133,5 @@ Total	Eight sub-exercises	55
 - EX2.2-01: AI SDK 7.1.4 ToolLoopAgent discovers four annotated read-only MCP tools, validates loopback URL and closes clients. Real HTTP MCP call with controlled model plus missing-config blocker tests passed (2 tests); QA typecheck/build and separate strict MCP typecheck passed. Student approved exactOptionalPropertyTypes=false only for QA; strict and library checking remain enabled. Real Gemini key/model generation independently returned HTTP 200. Library compatibility failure and reverted trials documented in root audit. Previous commit: 9dc4e59. Current task commit is recorded in Git history and the next progress entry.
 
 - EX2.2-02: Validated evaluated default 15/exercise 20 profiles, hard ceiling 20, bounded timeout 100..120000ms, caller cancellation and zero retries. Real HTTP MCP with a repeating controlled model stopped at exactly 15 and 20; in-flight timeout and pre-cancelled no-call regression passed. Typecheck and full 5-test QA suite passed. SDK uses actual isStepCount. EX2.2-01 remediation hash: 5770faf. Previous commit: 5770faf. Current task commit is recorded in Git history and the next progress entry.
+
+- EX2.2-03: Scoped existing-source unified diff proposals bind exact content and original bytes to SHA-256, expire after 120s and consume approval once. Actual AI SDK needsApproval pauses before execute; trusted host review is additionally required. Pending/denied/changed/expired/stale-source/traversal/header mismatch/replay tests passed and approved temporary fixture changed only its allowed file. Strict typecheck and all 7 QA tests passed. No shell/Git tools. Diff API/test fixture corrections documented in audit. Previous commit: ae4e737. Current task commit is recorded in Git history and the next progress entry.

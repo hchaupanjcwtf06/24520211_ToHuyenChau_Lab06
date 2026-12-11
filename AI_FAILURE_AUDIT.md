@@ -79,3 +79,10 @@ For each actual implementation failure, record date, exact prompt/context, fault
 - The compatible adapter also exposed a strict typing mismatch: passing Node IncomingMessage directly failed TS2379 because Node declares `method: string | undefined` while the adapter's optional property excludes explicit undefined. A small structural request view supplies guarded string method/url and the original headers/async iterator, preserving strict flags. Adapter request buffering is explicitly capped at 32 KiB.
 
 - Initial raw HTTP test incorrectly called response.json() on an SDK Streamable HTTP response encoded as SSE (`Unexpected token e, event: message`). Corrected the test to inspect the actual frame text; full SDK-client decoding is covered next. Streamable HTTP may carry SSE frames; this does not use the prohibited legacy SSEServerTransport. Removed unnecessary responseMode override and its SDK warning.
+
+## 2026-12-11 — Patch API and test contract corrections
+
+- Context: EX2.2-03 initially called diff 9 parsePatch with an obsolete second strict option; TS2554 rejected it. Inspected the installed declarations and used its supported one-argument API with explicit one-file/header/hunk checks.
+- Initial approval tests passed the complete proposal into a strict {id,digest} input. Two tests failed on extra keys before reaching the intended guard. Corrected the fixture calls to the exact public contract, retaining strict schemas.
+- During code review removed a redundant descriptor write before testing; positioned writing is required after readFile advances the file offset.
+- Remediation and actual rerun results are recorded in EX2.2-03 execution log; commit hash follows in the next task entry.
