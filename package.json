@@ -1,0 +1,11 @@
+{
+  "name": "lab06-24520211",
+  "private": true,
+  "type": "module",
+  "workspaces": ["ex0"],
+  "engines": { "node": ">=24.0.0" },
+  "scripts": {
+    "dev": "npm run dev -w ex0",
+    "build": "npm run build --workspaces --if-present"
+  }
+}

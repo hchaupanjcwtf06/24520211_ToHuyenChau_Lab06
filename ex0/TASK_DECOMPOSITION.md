@@ -26,7 +26,7 @@ Contract decisions and ambiguities
 8. Supporting contracts use alternate names useSocialFeed / usePusherDelta, MediaUpload / ImageUpload. Reuse one implementation with consistent naming, not duplicated hooks or sockets.
 Exercise 0 — Core upgrade and feed hygiene (14 planned commits)
 Exercise 0.1 — React 19 createRoot, TS Strict & Auth Hygiene (p.7; p.23)
-- [ ] EX0.1-01 — chore(ex0): upgrade React runtime and root entry
+- [x] EX0.1-01 — chore(ex0): upgrade React runtime and root entry
   - Inspect dependencies and entry point; align react/react-dom 19 and compatible types. Replace ReactDOM.render with createRoot from react-dom/client, guard missing root, render App under StrictMode. Update lockfile.
   - Accept: app mounts, missing-root failure is explicit, no removed mount API in runtime code, production build succeeds.
 - [ ] EX0.1-02 — chore(ex0): enable strict TypeScript compilation
@@ -110,3 +110,6 @@ Total	Eight sub-exercises	55
 - Planning: extracted verbatim exercise tasks and shared contracts from task.md. No implementation completed.
 - Baseline: initial workspace had only task.md. Student supplied Lab05_24520211 as a strictly read-only, Git-excluded reference. Read manifests and relevant auth/session/realtime/API/database sources; do not run writing commands in that directory. Planning commit: e2e5d27. Root governance and shared journal established before implementation (EX3.1-01/11 remain partial until final commands/results exist).
 - Commit tracking: each completed task records its commit in a later progress update (a commit cannot contain its own hash). Git history is authoritative.
+
+- EX0.1-01: React/react-dom 19.3.1, createRoot, explicit missing-root error and StrictMode implemented. npm install and production build passed. Lab 5 already used createRoot; Lab 6 adds guard and StrictMode. Browser mount/guard regression assertions follow in EX0.1-08. No baseline package scripts existed. Governance commit: 62d27ce.
+- Student clarification: use 5 MiB (5,242,880 bytes), not the malformed 510241024 figure. External services will be configured with the student when needed.
