@@ -38,7 +38,7 @@ Exercise 1.1 — Replacing legacy GridFS with presigned storage (p.10; pp.24–2
 - [x] EX1.1-04 — feat(ex1): validate media file selection and accessibility
   - Label file input via useId, accept JPEG/PNG/WebP only; enforce positive size <=510241024 and MIME allowlist before signing. Provide errors and disabled state while uploading.
   - Accept: boundary size accepted, oversized/empty/unsupported files blocked, keyboard/label works.
-- [ ] EX1.1-05 — feat(ex1): upload binary directly to signed storage
+- [x] EX1.1-05 — feat(ex1): upload binary directly to signed storage
   - Use raw File/Blob PUT with exact signed Content-Type for R2/S3, or native FormData for signed Cloudinary. Use XHR if real progress needed; accessible progress state, abort on cancellation, response status check, reset loading in finally.
   - Accept: binary goes directly to storage, never Express/Mongo; failures do not report success or persist a post; progress reflects actual transfer, not timers.
 - [ ] EX1.1-06 — feat(ex1): persist metadata only after successful upload
@@ -118,3 +118,5 @@ Total	Eight sub-exercises	55
 - EX1.1-03: Strict MIME/size JSON signing client obtains Firebase token, rejects missing auth and validates HTTPS upload/public response URLs. Shared status parser handles 400/401/500 before binary requests. Typecheck, all ex1 tests and production build passed, including request shape and malformed response cases. No real provider call claimed. Previous commit: ea6bc83. Current task commit is recorded in Git history and the next progress entry.
 
 - EX1.1-04: Reusable useId-labelled FilePicker enforces JPEG/PNG/WebP and positive size up to exactly 5,242,880 bytes, exposes errors and disabled state, clears invalid selection before signing. Typecheck, all ex1 tests and build passed; boundary/zero/oversize/unsupported/label checks included. Limit follows explicit student clarification. Previous commit: 79b6f81. Current task commit is recorded in Git history and the next progress entry.
+
+- EX1.1-05: Raw File XHR PUT uses signed Content-Type, actual progress events, HTTP failure handling and AbortSignal; accessible upload form has labelled file/caption/progress and cancellation/finally reset. Typecheck, all ex1 tests and build passed including raw body/progress/500/abort. Full pipeline waits for backend tasks before EX1.1-06. Cloud PUT remains unverified pending configuration. Previous commit: 7556081. Current task commit is recorded in Git history and the next progress entry.
