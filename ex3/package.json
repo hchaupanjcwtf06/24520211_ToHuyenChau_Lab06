@@ -1,6 +1,28 @@
 {
-  "name": "@lab06/ex3", "private": true, "type": "module",
-  "scripts": { "typecheck": "tsc --noEmit", "build": "tsc --noEmit && vite build", "serve:fixture": "vite --config vite.config.ts", "test:e2e": "playwright test" },
-  "dependencies": { "react": "19.3.1", "react-dom": "19.3.1" },
-  "devDependencies": { "@playwright/test": "1.66.0", "@types/node": "24.19.5", "@types/react": "19.3.3", "@types/react-dom": "19.3.0", "typescript": "5.9.3", "vite": "8.4.2" }
+  "name": "@lab06/ex3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "serve:fixture": "vite --config vite.config.ts",
+    "test:e2e": "playwright test",
+    "check:a11y": "node --import tsx scripts/check-accessibility.ts"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "chrome-launcher": "1.2.3",
+    "lighthouse": "13.8.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vite": "8.4.2",
+    "zod": "4.6.7"
+  }
 }

@@ -117,3 +117,9 @@ For each actual implementation failure, record date, exact prompt/context, fault
 ## 2026-12-11 — Vite fixture environment option
 
 - EX3.1-07 copied programmatic InlineConfig envFile:false into defineConfig(UserConfig); TypeScript correctly rejected the unsupported property with TS2769. Read installed Vite declarations and used supported envDir:false, which prevents fixture .env loading. Strict typecheck, fixture production build and real headless smoke passed. Intentional temporary E2E assertion failed exit 1 and was removed before commit; clean smoke rerun passed. No image/video/trace captured.
+
+## 2026-12-11 — Lighthouse library declaration incompatibility
+
+- EX3.1-08 initially imported the Lighthouse Node API. Its declarations failed strict checking: TimelineFrame.mainFrameId includes undefined against LegacyTimelineFrame, plus missing LH namespace references.
+- Fix: use Lighthouse's verified official CLI (`--output=json --output-path=stdout --no-save-assets --disable-full-page-screenshot`) through bounded execFile, validate stdout with Zod, retain all ex3 strict flags and library checks. No cast, suppression, extra compiler exception or report file.
+- Actual check returned accessibility 100/100 and no failed audit IDs for the controlled signed-out route; this is not full WCAG compliance. Build/typecheck/lint and E2E results follow the task entry.
