@@ -54,7 +54,7 @@ Exercise 2.2 — ToolLoopAgent, Playwright MCP & DevTools MCP (p.14; p.27)
 - [x] EX2.2-01 — feat(ex2): connect QA agent to custom MCP tools
   - Use verified AI SDK ToolLoopAgent and MCP client adapter; discover typed tools, map read-only operations, set server-only model credentials and model config, close MCP clients after run. Treat tool output as data.
   - Accept: agent can call real inspection tools with validated arguments; missing model credentials produce explicit blocker.
-- [ ] EX2.2-02 — feat(ex2): enforce bounded QA agent iteration
+- [x] EX2.2-02 — feat(ex2): enforce bounded QA agent iteration
   - Configure explicit stopWhen predicate with exercise profile 20 and evaluated default 15 (see contract decision); impose timeout/abort as additional guard. Never use deprecated maxSteps or unbounded retries.
   - Accept: deterministic repeating-tool test stops at each limit, cancellation ends loop, no calls beyond ceiling.
 - [ ] EX2.2-03 — feat(ex2): gate all patch writes behind developer approval
@@ -131,3 +131,5 @@ Total	Eight sub-exercises	55
 - EX2.1-08: Real SDK Client initializes/lists/calls spawned compiled stdio server and loopback Streamable HTTP, validates all output schemas, planted JSX findings, redacted source, path denial and recovery after errors. Existing invalid-input/junction/env/origin tests retained. Strict typecheck, build and full MCP suite passed; no mock-only protocol claim. Previous commit: 806a8e9. Current task commit is recorded in Git history and the next progress entry.
 
 - EX2.2-01: AI SDK 7.1.4 ToolLoopAgent discovers four annotated read-only MCP tools, validates loopback URL and closes clients. Real HTTP MCP call with controlled model plus missing-config blocker tests passed (2 tests); QA typecheck/build and separate strict MCP typecheck passed. Student approved exactOptionalPropertyTypes=false only for QA; strict and library checking remain enabled. Real Gemini key/model generation independently returned HTTP 200. Library compatibility failure and reverted trials documented in root audit. Previous commit: 9dc4e59. Current task commit is recorded in Git history and the next progress entry.
+
+- EX2.2-02: Validated evaluated default 15/exercise 20 profiles, hard ceiling 20, bounded timeout 100..120000ms, caller cancellation and zero retries. Real HTTP MCP with a repeating controlled model stopped at exactly 15 and 20; in-flight timeout and pre-cancelled no-call regression passed. Typecheck and full 5-test QA suite passed. SDK uses actual isStepCount. EX2.2-01 remediation hash: 5770faf. Previous commit: 5770faf. Current task commit is recorded in Git history and the next progress entry.

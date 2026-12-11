@@ -1,5 +1,5 @@
 import { MockLanguageModelV4 } from 'ai/test';
-const usage = { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 },
+export const usage = { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 },
   outputTokens: { total: 1, text: 1, reasoning: 0 } };
 export function inspectionModel() {
   return new MockLanguageModelV4({ doGenerate: [
