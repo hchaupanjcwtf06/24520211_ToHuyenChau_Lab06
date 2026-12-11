@@ -4,7 +4,8 @@ import { z } from 'zod/v4';
 import { connectInspectionTools } from './agent.js';
 import { qaLimits } from './limits.js';
 import type { QAProfile } from './limits.js';
-import { PatchReview, patchTools } from './patches.js';
+import { patchTools } from './patches.js';
+import type { PatchReview } from './patches.js';
 import { inspectAccessibility } from './playwright-inspection.js';
 import { inspectDiagnostics } from './devtools-inspection.js';
 

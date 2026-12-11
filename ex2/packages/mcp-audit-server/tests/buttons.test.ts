@@ -7,6 +7,7 @@ import { auditButtons } from '../src/button-audit.js';
 
 it('parses actual JSX syntax and reports fixture violations with lines while accepting semantic buttons', async () => {
   const root = await mkdtemp(join(tmpdir(), 'lab06-buttons-'));
+  if (!resolve(root).startsWith(resolve(tmpdir()) + sep)) throw new Error('Unsafe cleanup');
   try {
     await writeFile(join(root, 'fixture.tsx'), '<><div onClick={() => {}}>Go</div>\n<button><svg /></button>\n<button aria-label="Save"><svg /></button>\n<button data-toggle>Like</button></>');
     const result = await auditButtons(new Workspace(root), 'fixture.tsx');
@@ -17,7 +18,6 @@ it('parses actual JSX syntax and reports fixture violations with lines while acc
     ]);
     expect(result.limitations[0]).toContain('not a WCAG');
   } finally {
-    if (!resolve(root).startsWith(resolve(tmpdir()) + sep)) throw new Error('Unsafe cleanup');
     await rm(root, { recursive: true, force: true });
   }
 });

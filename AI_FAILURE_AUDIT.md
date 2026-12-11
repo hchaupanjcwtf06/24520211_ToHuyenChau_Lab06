@@ -96,3 +96,12 @@ For each actual implementation failure, record date, exact prompt/context, fault
 - EX2.2-05 tried an outdated build/src entry path and received MODULE_NOT_FOUND. Read the actual installed package bin and use that metadata at runtime instead of assuming layout. Verified actual tool schemas including required pageId.
 - Initial live headless test assumed LCP always exists; actual PerformanceObserver returned no LCP entry while navigation/resource timings and byte counts were present. That assertion failed. Added explicit unavailable status and retained checks for actual diagnostic console error, network request and byte fields. INP likewise remains unavailable without qualifying interactions; no metric invented.
 - Remediation hash and rerun results follow in decomposition/task history.
+
+## 2026-12-11 — Lint exposed cleanup error masking
+
+- Context: EX3.1-04 introduced real ESLint recommended/TypeScript/hooks/security checks. First run found 10 errors: two type-only imports and eight guards throwing from finally blocks.
+- Faulty pattern: `finally { if (!safePath) throw ...; await rm(...) }` can replace the original test error.
+- Fix: validate the immutable mkdtemp path before entering try, preserve that checked target for finally cleanup, and convert type-only imports. No rule disabled. MongoDB runner keeps absolute temp-prefix validation before any deletion. Actual checks/results are in the task log.
+- An earlier lint invocation ran before dependency installation finished and correctly failed because the executable was not ready; reran after install. Negative eval fixture was rejected with no-eval/exit 1, then deleted before staging.
+
+- While validating lint fixes, running multiple TypeScript builds and all package test workers simultaneously caused the existing Express async-route test to exceed its 5s timeout. Sequential ex1 rerun passed all 23 tests (one real-DB test explicitly skipped), and isolated test:db then passed. No timeout was hidden or assertion removed. EX3.1-05 will bound test concurrency for reproducible resource use. Full root typecheck, lint, QA/MCP suites and ex1 build passed after the fixes.

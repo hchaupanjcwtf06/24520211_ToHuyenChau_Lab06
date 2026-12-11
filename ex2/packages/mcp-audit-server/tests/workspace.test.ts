@@ -6,6 +6,7 @@ import { Workspace, redact, MAX_FILE_BYTES } from '../src/workspace.js';
 
 it('rejects traversal, absolute paths, secret files, large/binary files and symlink escapes', async () => {
   const fixture = await mkdtemp(join(tmpdir(), 'lab06-boundary-')), root = join(fixture, 'repo'); await mkdir(root);
+  if (!resolve(fixture).startsWith(resolve(tmpdir()) + sep)) throw new Error('Unsafe cleanup');
   try {
     const workspace = new Workspace(root);
     await writeFile(join(root, 'safe.ts'), 'export const safe = true;');
@@ -19,7 +20,6 @@ it('rejects traversal, absolute paths, secret files, large/binary files and syml
     }
     expect(redact('const api_secret="synthetic-sensitive-value";')).not.toContain('synthetic-sensitive-value');
   } finally {
-    if (!resolve(fixture).startsWith(resolve(tmpdir()) + sep)) throw new Error('Unsafe cleanup');
     await rm(fixture, { recursive: true, force: true });
   }
 });

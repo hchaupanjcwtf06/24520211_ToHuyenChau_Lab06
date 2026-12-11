@@ -25,6 +25,7 @@ async function exercise(client: Client) {
 }
 it.each(['stdio', 'http'])('initializes/lists/calls real %s transport with validated outputs and recoverable errors', async kind => {
   const root = await mkdtemp(join(tmpdir(), 'lab06-protocol-'));
+  if (!resolve(root).startsWith(resolve(tmpdir()) + sep)) throw new Error('Unsafe cleanup');
   await writeFile(join(root, 'package.json'), JSON.stringify({ name: 'protocol-fixture' }));
   await writeFile(join(root, 'defect.tsx'), '<div onClick={() => {}}>Defect</div>');
   await writeFile(join(root, 'secret.ts'), 'const api_secret="planted-test-private-value";');
@@ -38,7 +39,6 @@ it.each(['stdio', 'http'])('initializes/lists/calls real %s transport with valid
     await exercise(client);
   } finally {
     await client.close(); await http?.close();
-    if (!resolve(root).startsWith(resolve(tmpdir()) + sep)) throw new Error('Unsafe cleanup');
     await rm(root, { recursive: true, force: true });
   }
 }, 15_000);

@@ -8,6 +8,8 @@ import { createRequire } from 'node:module';
 const binary = process.env.MONGOD_BIN;
 if (!binary) throw new Error('Set MONGOD_BIN in ignored ex1/.env to run real isolated MongoDB tests.');
 const directory = await mkdtemp(join(tmpdir(), 'lab06-db-'));
+const target = resolve(directory), base = resolve(tmpdir()) + sep;
+if (!target.startsWith(base) || !basename(target).startsWith('lab06-db-')) throw new Error('Unsafe cleanup target rejected.');
 const dbpath = join(directory, 'db'); await mkdir(dbpath);
 const port = await new Promise((done, reject) => {
   const server = createServer(); server.on('error', reject);
@@ -34,7 +36,5 @@ try {
 } finally {
   mongo.kill();
   if (mongo.exitCode === null) await new Promise(done => mongo.once('exit', done));
-  const target = resolve(directory), base = resolve(tmpdir()) + sep;
-  if (!target.startsWith(base) || !basename(target).startsWith('lab06-db-')) throw new Error('Unsafe cleanup target rejected.');
   await rm(target, { recursive: true, force: true });
 }

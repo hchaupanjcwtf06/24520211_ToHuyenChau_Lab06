@@ -7,6 +7,7 @@ import { createAuditServer, ProjectInfoSchema } from '../src/server.js';
 
 it('exposes deterministic input/output schemas and structured output through a real MCP client', async () => {
   const root = await mkdtemp(join(tmpdir(), 'lab06-mcp-'));
+  if (!resolve(root).startsWith(resolve(tmpdir()) + sep)) throw new Error('Unsafe fixture cleanup');
   await writeFile(join(root, 'package.json'), JSON.stringify({ name: 'fixture', workspaces: ['web'] }));
   const server = createAuditServer(root), client = new Client({ name: 'test', version: '1.0.0' });
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
@@ -27,7 +28,6 @@ it('exposes deterministic input/output schemas and structured output through a r
     expect(recovery.isError).not.toBe(true);
   } finally {
     await client.close(); await server.close();
-    if (!resolve(root).startsWith(resolve(tmpdir()) + sep)) throw new Error('Unsafe fixture cleanup');
     await rm(root, { recursive: true, force: true });
   }
 });

@@ -35,7 +35,7 @@ Exercise 3.1 — AGENTS.md standard & verification CI gates (p.15; p.27; p.33)
 - [x] EX3.1-03 — chore(ex3): standardize strict typecheck scripts
   - Root npm run typecheck runs tsc --noEmit for all relevant packages, fails on any error; avoid skipping server or MCP. Align workspaces/scripts with actual lockfile.
   - Accept: clean code passes; temporary type-error fixture demonstrates nonzero exit then removed.
-- [ ] EX3.1-04 — chore(ex3): configure ESLint quality and security rules
+- [x] EX3.1-04 — chore(ex3): configure ESLint quality and security rules
   - Configure modern ESLint TypeScript/React hooks rules, ignore generated files only, enforce forbidden imports and unsafe patterns where practical; fix real violations without suppressing rules globally.
   - Accept: npm run lint passes; intentional temporary violation fails; no blanket disable.
 - [ ] EX3.1-05 — test(ex3): configure Vitest workspace and unit scripts
@@ -111,3 +111,5 @@ Total	Eight sub-exercises	55
 - EX3.1-02: Added nearest-file web, upload/API, QA-host and MCP rules using real package paths and check commands. Rules refine shared export lifecycle, browser/server boundary, real service checks, human-only review, strict exception scope and protocol/inspection constraints. Reviewed consistency with parent rules; diff check passed. Documentation-only task; no fabricated runtime test claim. Previous commit: bd88d58. Current task commit is recorded in Git history and the next progress entry.
 
 - EX3.1-03: Root typecheck runs every workspace with no if-present bypass: web, upload/API, QA Node/browser and MCP. Full clean run passed. Temporary ex0 number-to-string error produced actual TS2322 and root exit 2; fixture removed with patch tool before staging. Actual command documented; no strict flags relaxed beyond previously authorized QA exception. Previous commit: 17a01b2. Current task commit is recorded in Git history and the next progress entry.
+
+- EX3.1-04: Pinned compatible ESLint 10/TypeScript/hooks flat config checks active TS/JS, zero warnings, eval restrictions, legacy imports and browser/server boundaries; read-only reference/generated paths excluded. Fixed type-only imports and finally error masking without disabling rules. Clean lint/full root typecheck, QA/MCP suites, sequential ex1 tests, isolated real DB test and ex1 build passed. Temporary eval fixture failed lint exit 1 then removed. Parallel resource timeout and successful rerun documented in audit. Previous commit: 75121ff. Current task commit is recorded in Git history and the next progress entry.

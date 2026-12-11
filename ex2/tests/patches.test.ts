@@ -11,12 +11,12 @@ import { usage } from './model-fixture.js';
 const path = 'ex0/src/Button.tsx', before = '<div onClick={save}>Save</div>\n', after = '<button type="button" onClick={save}>Save</button>\n';
 export async function patchFixture(run: (root: string, review: PatchReview, advance: () => void) => Promise<void>) {
   const root = await mkdtemp(join(tmpdir(), 'lab06-review-'));
+  if (!resolve(root).startsWith(`${resolve(tmpdir())}${sep}`)) throw new Error('Unsafe cleanup target.');
   let time = 0;
   try {
     await mkdir(join(root, 'ex0/src'), { recursive: true }); await writeFile(join(root, path), before);
     await run(root, new PatchReview(root, new Set([path]), () => time), () => { time += 120_001; });
   } finally {
-    if (!resolve(root).startsWith(`${resolve(tmpdir())}${sep}`)) throw new Error('Unsafe cleanup target.');
     await rm(root, { recursive: true, force: true });
   }
 }

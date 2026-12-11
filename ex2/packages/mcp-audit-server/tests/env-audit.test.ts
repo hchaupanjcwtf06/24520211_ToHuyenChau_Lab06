@@ -8,6 +8,7 @@ import { checkEnvLeaks } from '../src/env-audit.js';
 
 it('finds synthetic planted secrets and unignored env without echoing their values or flagging public config', async () => {
   const root = await mkdtemp(join(tmpdir(), 'lab06-env-'));
+  if (!resolve(root).startsWith(resolve(tmpdir()) + sep)) throw new Error('Unsafe cleanup');
   try {
     execFileSync('git', ['init', root], { stdio: 'ignore' });
     const planted = 'planted-test-value-123456789';
@@ -21,7 +22,6 @@ it('finds synthetic planted secrets and unignored env without echoing their valu
     expect(JSON.stringify(result)).not.toContain(planted);
     expect(JSON.stringify(result)).not.toContain('never-read-this-content');
   } finally {
-    if (!resolve(root).startsWith(resolve(tmpdir()) + sep)) throw new Error('Unsafe cleanup');
     await rm(root, { recursive: true, force: true });
   }
 });

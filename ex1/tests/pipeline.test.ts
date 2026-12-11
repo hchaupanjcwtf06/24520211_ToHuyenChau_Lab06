@@ -1,6 +1,6 @@
 import { expect, it, vi } from 'vitest';
 import { createUploadAction } from '../src/media/pipeline';
-import { putDirect } from '../src/media/direct';
+import type { putDirect } from '../src/media/direct';
 import { signedFixture } from './fixtures';
 
 const canonical = { _id: 'canonical-id', authorUid: 'canonical-user', username: 'Chau', caption: 'Hello',
