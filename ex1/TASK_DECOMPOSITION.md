@@ -63,7 +63,7 @@ Exercise 1.2 — Express 5 Signing API & Multer security (p.11; p.25; p.33)
 - [x] EX1.2-06 — fix(ex1): enforce patched Multer and bounded avatar parsing
   - Verify patched Multer >=2.3.0 availability; use memoryStorage only for small avatar path, limits.fileSize <=5MB and bounded parts/files; synchronous fileFilter MIME allowlist, map size/type failures to clear HTTP errors. No main-media proxy route.
   - Accept: oversized multipart rejected, malformed input safely handled, no disk write or unbounded buffering, dependency lockfile reflects verified version.
-- [ ] EX1.2-07 — feat(ex1): validate actual image magic bytes
+- [x] EX1.2-07 — feat(ex1): validate actual image magic bytes
   - Check bounded avatar buffer for JPEG/PNG/WebP signatures and MIME agreement before storage; reject spoofed extension/header, truncated or unknown file. For direct media use provider metadata/verification without routing large binaries through Node.
   - Accept: valid image fixtures pass; disguised executable/text and mismatched bytes fail; rejected files never persist.
 - [ ] EX1.2-08 — test(ex1): cover signing upload and ingestion security
@@ -141,3 +141,5 @@ Total	Eight sub-exercises	55
 - EX1.2-05: POST derives canonical verified identity, accepts strict caption/issued Cloudinary URL only, reserves ownership grant and checks provider metadata before save; rejects forged URLs/identity and grant reuse. Publishes canonical event once via Pusher, returns saved post despite delivery error. Startup composes real providers and shared DB on loopback. Added author-filtered read query for compound index. Typecheck, unit/API tests, isolated DB tests and build passed. Cloud/OAuth/publish integration still separately unverified. Previous commit: 400bd11. Current task commit is recorded in Git history and the next progress entry.
 
 - EX1.2-06: Verified installed Multer 2.5.0; avatar-only memory parser limits 5 MiB, one file/part, zero fields, synchronous MIME allowlist, bounded error responses and auth before parsing. Typecheck, tests for oversize/unsupported/malformed/401 without persistence, and build passed. Main media has no Express binary route. Production avatar route is installed only with byte validation in EX1.2-07. Previous commit: 573c479. Current task commit is recorded in Git history and the next progress entry.
+
+- EX1.2-07: Bounded PNG chunk/IHDR/IDAT/IEND, JPEG frame/scan/end and WebP RIFF/chunk checks require agreement with declared MIME before avatar storage. Spoofed text/truncation/mismatch tests reject without persistence; real PNG passes actual Multer route. Typecheck, tests and build passed. These are structural byte checks, not a full image decoder; Cloudinary also processes accepted images. Authenticated Cloudinary ping passed with local credentials; real signed upload test follows. Previous commit: d0bdfed. Current task commit is recorded in Git history and the next progress entry.
