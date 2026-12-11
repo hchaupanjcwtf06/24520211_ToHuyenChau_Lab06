@@ -1,7 +1,8 @@
 import { expect, it, vi } from 'vitest';
 import { createSigningClient } from '../src/media/sign';
+import { signedFixture } from './fixtures';
 
-const pointer = { uploadUrl: 'https://storage.example.test/upload?signed=fixture', publicUrl: 'https://cdn.example.test/photo.png' };
+const pointer = signedFixture();
 it('sends typed JSON signing metadata with a Bearer token', async () => {
   const fetcher = vi.fn<typeof fetch>().mockResolvedValue(new Response(JSON.stringify(pointer)));
   const input = { mime: 'image/png' as const, size: 12 };

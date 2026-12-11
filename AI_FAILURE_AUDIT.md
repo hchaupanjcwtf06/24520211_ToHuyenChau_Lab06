@@ -33,3 +33,13 @@ For each actual implementation failure, record date, exact prompt/context, fault
 - Root cause: TypeScript reduced the structurally overlapping schema result to credentials; an `in` check alone leaves the extra property unknown. TS2345 blocked the commit.
 - Fix: explicitly check `typeof data.username === 'string'` and construct the typed registration object. No strict flags disabled or any casts added.
 - Remediation commit/test: 8644979; strict typecheck, five Vitest tests and production build passed.
+
+## 2026-12-11 — Patch operation format
+
+- Prompt/context: student requested replacing R2 with Cloudinary signed direct upload.
+- Faulty operation: one apply_patch request contained both `Delete File: ex1/server/storage.ts` and `Add File: ex1/server/storage.ts` for the same path.
+- Root cause: the patch tool rejects duplicate target operations. The whole patch was rejected before changing files.
+- Fix: overwrite the replacement file explicitly and use Update File operations for existing files; continue with typecheck and provider tests. No reference files affected.
+- Remediation commit/results: pending Cloudinary migration commit and checks.
+
+- Related migration typecheck caught `allowed_formats: params.allowed_formats` widening to string while the signed browser contract requires literal `jpg,png,webp` (TS2322). Fixed by declaring that immutable parameter as a literal with `as const`; no unsafe cast or relaxed strict flag. Verify with the migration checks below.
