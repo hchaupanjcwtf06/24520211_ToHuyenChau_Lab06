@@ -35,7 +35,7 @@ Exercise 2.1 — Custom MCP Server v2 (p.13; p.26; p.28)
 - [x] EX2.1-03 — feat(ex2): constrain developer tools to workspace boundaries
   - Resolve paths against explicit repo root, reject traversal/symlink escapes, skip node_modules/.git/build and large/binary files, sanitize tool output. Treat source text as untrusted data, not agent instructions.
   - Accept: outside-root access denied, safe paths accepted, no raw credentials printed.
-- [ ] EX2.1-04 — feat(ex2): implement check_env_leaks inspection tool
+- [x] EX2.1-04 — feat(ex2): implement check_env_leaks inspection tool
   - Scan permitted source/config and Git ignore/tracked state for hardcoded secrets, unignored .env and dead endpoints; return redacted path/line/category findings. Use synthetic test fixtures only.
   - Accept: planted fake secret/unignored env detected; public config not automatically classified secret; no real key echoed. Supporting p.26 tool, not HW scan_env_secrets expansion.
 - [ ] EX2.1-05 — feat(ex2): implement semantic button inspection tool
@@ -119,3 +119,5 @@ Total	Eight sub-exercises	55
 - EX2.1-02: project_info registers strict input/output schemas, read-only annotations, typed text and structuredContent. Real SDK Client over linked in-memory transport initializes/lists/calls and checks output schema plus invalid-argument rejection. Typecheck, protocol contract test and build passed. Source/package metadata treated as untrusted data, not instructions. Previous commit: 769040c. Current task commit is recorded in Git history and the next progress entry.
 
 - EX2.1-03: Workspace enforces absolute root, realpath containment, traversal/ADS/symlink escape rejection, sensitive/reference/generated exclusions, bounded text-only reads and bounded file enumeration. read_source redacts secrets and labels source untrusted. Typecheck, protocol/boundary tests including Windows junction escape and build passed. Lab5/.env/credentials cannot be read through tools. Previous commit: 2f5c617. Current task commit is recorded in Git history and the next progress entry.
+
+- EX2.1-04: Bounded static scanner reports secret literal/dead endpoint categories and Git tracked/unignored .env metadata without reading .env values or returning snippets. Public Firebase config is not automatically secret. Typecheck, synthetic-secret/Git-ignore protocol and boundary tests plus build passed. No real credential values printed; static heuristic limitations explicit. Previous commit: f6b2d81. Current task commit is recorded in Git history and the next progress entry.

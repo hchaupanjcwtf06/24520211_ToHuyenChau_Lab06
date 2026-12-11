@@ -54,4 +54,16 @@ export class Workspace {
     };
     await walk(''); return found.sort();
   }
+  async envFiles() {
+    const found: string[] = [];
+    const walk = async (directory: string) => {
+      for (const entry of await readdir(join(this.root, directory), { withFileTypes: true })) {
+        if (found.length >= 100 || entry.isSymbolicLink()) continue;
+        const path = join(directory, entry.name);
+        if (entry.isDirectory() && !isSensitive(path)) await walk(path);
+        if (entry.isFile() && /^\.env(?:\.|$)/i.test(entry.name) && entry.name !== '.env.example') found.push(path.replaceAll('\\', '/'));
+      }
+    };
+    await walk(''); return found;
+  }
 }
