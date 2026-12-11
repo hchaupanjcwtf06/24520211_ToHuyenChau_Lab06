@@ -7,7 +7,8 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p tests/browser/tsconfig.json",
     "build": "npm run typecheck",
     "test": "vitest run",
-    "check:gemini": "node --env-file-if-exists=.env --import tsx src/probe-cli.ts"
+    "check:gemini": "node --env-file-if-exists=.env --import tsx src/probe-cli.ts",
+    "qa": "node --env-file-if-exists=.env --import tsx src/qa-cli.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "4.0.138",
