@@ -16,12 +16,14 @@ export function createUploadAction(getToken: () => Promise<string>, insert: (pos
     await transfer(file, pointer, signal, progress);
     if (signal.aborted) throw new DOMException('Cancelled', 'AbortError');
     const token = await getToken();
+    if (signal.aborted) throw new DOMException('Cancelled', 'AbortError');
     if (!token.trim()) throw new Error('Cần đăng nhập lại.');
     const metadata = PostMetadataSchema.parse({ caption, mediaUrl: pointer.publicUrl });
     const post = await parseResponse(await fetcher('/api/v2/posts', {
       method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       signal, body: JSON.stringify(metadata),
     }), PostSchema);
+    if (signal.aborted) throw new DOMException('Cancelled', 'AbortError');
     insert(post);
   };
 }

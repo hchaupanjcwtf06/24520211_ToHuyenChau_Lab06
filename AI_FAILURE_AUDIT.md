@@ -105,3 +105,11 @@ For each actual implementation failure, record date, exact prompt/context, fault
 - An earlier lint invocation ran before dependency installation finished and correctly failed because the executable was not ready; reran after install. Negative eval fixture was rejected with no-eval/exit 1, then deleted before staging.
 
 - While validating lint fixes, running multiple TypeScript builds and all package test workers simultaneously caused the existing Express async-route test to exceed its 5s timeout. Sequential ex1 rerun passed all 23 tests (one real-DB test explicitly skipped), and isolated test:db then passed. No timeout was hidden or assertion removed. EX3.1-05 will bound test concurrency for reproducible resource use. Full root typecheck, lint, QA/MCP suites and ex1 build passed after the fixes.
+
+## 2026-12-11 — Grant verification and cancelled-response races
+
+- Context: EX3.1-06 added distinct bug-first cross-layer tests around asynchronous provider verification and client response parsing.
+- Faulty snippets: reserve checked expiry only before `await storage.inspect`; upload pipeline inserted the parsed post without rechecking cancellation after the awaited body.
+- Actual failing results: expired-during-inspection metadata request returned 201 instead of 400; cancelled-during-JSON pipeline resolved and inserted instead of rejecting. Both tests failed before the fix.
+- Fix: revalidate the same live grant and its expiry after provider inspection, before repository/publish; recheck AbortSignal after token retrieval and before feed insertion. Already completed server writes cannot be undone by a client abort; the latter guard prevents stale UI insertion only.
+- Rerun: lint, ex1 strict typecheck, all 25 unit/API tests (1 optional DB skip) and production build passed. Remediation hash is recorded in the next task entry/Git history.

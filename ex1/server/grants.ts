@@ -29,6 +29,10 @@ export class UploadGrants {
     let asset;
     try { asset = await this.storage.inspect(grant.key); }
     catch { grant.reserved = false; throw new HttpError(400, 'Upload was not found or could not be verified.'); }
+    if (grant.expires <= this.now() || this.entries.get(url) !== grant) {
+      this.entries.delete(url);
+      throw new HttpError(400, 'The application upload grant expired during verification.');
+    }
     if (asset.size <= 0 || asset.size > MAX_MEDIA_BYTES || asset.mime !== grant.mime) {
       this.entries.delete(url);
       try { await this.storage.remove(grant.key); } catch { /* Metadata remains rejected even if provider cleanup is unavailable. */ }

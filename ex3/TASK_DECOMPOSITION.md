@@ -41,7 +41,7 @@ Exercise 3.1 — AGENTS.md standard & verification CI gates (p.15; p.27; p.33)
 - [x] EX3.1-05 — test(ex3): configure Vitest workspace and unit scripts
   - Set deterministic test environment for web/API/MCP, npm run test executes non-watch suites. Reuse earlier tests, configure isolation/cleanup and meaningful failure reporting.
   - Accept: all intended suites discovered; assertion failure exits nonzero; no passWithNoTests workaround.
-- [ ] EX3.1-06 — test(ex3): add bug-first cross-layer regression coverage
+- [x] EX3.1-06 — test(ex3): add bug-first cross-layer regression coverage
   - Cover auth listener storms, delta duplicates, invalid response.ok/status, abort/timeout, Zod boundary, media size/MIME and agent approval/loop limits not already covered. Document actual regression intent.
   - Accept: distinct useful cases pass; negative cases prove rejected side effects; no duplicate tests solely for commit count.
 - [ ] EX3.1-07 — test(ex3): configure headless Playwright E2E runner
@@ -115,3 +115,5 @@ Total	Eight sub-exercises	55
 - EX3.1-04: Pinned compatible ESLint 10/TypeScript/hooks flat config checks active TS/JS, zero warnings, eval restrictions, legacy imports and browser/server boundaries; read-only reference/generated paths excluded. Fixed type-only imports and finally error masking without disabling rules. Clean lint/full root typecheck, QA/MCP suites, sequential ex1 tests, isolated real DB test and ex1 build passed. Temporary eval fixture failed lint exit 1 then removed. Parallel resource timeout and successful rerun documented in audit. Previous commit: 75121ff. Current task commit is recorded in Git history and the next progress entry.
 
 - EX3.1-05: Root unit command explicitly discovers all four real unit/API/QA/MCP suites sequentially. Each config bounds workers to 2, isolates files, clears/restores mocks; web jsdom and Node environments preserved. Clean aggregate passed 63 tests with 1 explicitly skipped opt-in DB test. Root typecheck/lint passed. Intentional assertion fixture failed root test exit 1 while other suites ran; probe removed before staging. No passWithNoTests or hidden failure. Previous commit: 48ed3e4. Current task commit is recorded in Git history and the next progress entry.
+
+- EX3.1-06: Two new bug-first races failed on original code: grant expiry during provider lookup returned 201, and cancelled-during-JSON response inserted into feed. Fixed post-await grant/expiry and cancellation checks. Regressions now reject DB/publish for expired grant and prevent stale UI insertion; client cancellation cannot roll back completed server writes. Lint, ex1 strict typecheck, 25 tests (1 explicit opt-in DB skip) and production build passed. Actual failures/fixes logged in root audit. Previous commit: 30ef9bb. Current task commit is recorded in Git history and the next progress entry.
