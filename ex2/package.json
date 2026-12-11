@@ -6,11 +6,13 @@
   "scripts": {
     "typecheck": "tsc --noEmit && tsc --noEmit -p tests/browser/tsconfig.json",
     "build": "npm run typecheck",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check:gemini": "node --env-file-if-exists=.env --import tsx src/probe-cli.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "4.0.138",
     "@ai-sdk/mcp": "2.0.114",
+    "@google/genai": "3.9.0",
     "@modelcontextprotocol/client": "2.5.0",
     "ai": "7.1.4",
     "diff": "9.0.0",
@@ -21,6 +23,7 @@
     "@types/json-schema": "7.0.15",
     "@types/node": "24.19.5",
     "chrome-devtools-mcp": "1.16.0",
+    "tsx": "4.23.15",
     "typescript": "5.9.3",
     "vite": "8.4.2",
     "vitest": "4.1.12"
