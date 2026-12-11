@@ -54,7 +54,7 @@ Exercise 1.2 — Express 5 Signing API & Multer security (p.11; p.25; p.33)
 - [x] EX1.2-03 — feat(ex1): define indexed Mongoose post schema
   - authorUid, username, caption, mediaUrl required, timestamps:true; descending createdAt index and relevant compound author/date index. GET /api/v2/posts sorted newest first, lean, limit 20 per p.25.
   - Accept: schema rejects missing required fields; timestamps/index definitions present; query returns at most 20 in correct order.
-- [ ] EX1.2-04 — feat(ex1): issue scoped short-lived media signatures
+- [x] EX1.2-04 — feat(ex1): issue scoped short-lived media signatures
   - POST /api/v2/media/sign guarded by token; Zod strict MIME enum and positive integer size <=5MB; unique server-generated object key scoped to uid; bind ContentType, expiry 120s; response {uploadUrl, publicUrl}. Use server-side signature metadata/ownership and verify actual object existence/size/type before post persistence where provider supports it; never rely on declared size alone.
   - Accept: invalid MIME/size 400; unauthenticated 401; no arbitrary key/bucket override; no secret in response; signature expires within 300s.
 - [ ] EX1.2-05 — feat(ex1): secure post metadata creation endpoint
@@ -135,3 +135,5 @@ Total	Eight sub-exercises	55
 - Keep Mongoose 8 as explicitly chosen by student. npm audit transitive MongoDB driver critical vulnerability remains a documented blocker for production; no silent Mongoose 9 upgrade.
 - Earlier R2 implementation commits are real completed work superseded by this change; preserve history and update tests. Cloudinary migration is a meaningful additional commit, not counted as a fabricated planned task.
 - EX1.2-03: Required metadata-only schema, timestamps, descending createdAt and compound author/date indexes; canonical GET newest 20 uses lean. Typecheck, unit tests, isolated real MongoDB query/order/20-limit and IXSCAN compound query-plan test, and build passed. Test DB runs on an ephemeral loopback port/temp directory and is removed; Lab5 data untouched. Mongoose8 security blocker retained by student choice. Cloudinary migration commit 1811d9e. Previous commit: 1811d9e. Current task commit is recorded in Git history and the next progress entry.
+
+- EX1.2-04: Authenticated strict signing endpoint creates server-only random uid-scoped public IDs and real Cloudinary signatures; no arbitrary key override. Bounded single-process ownership grants expire at 120s, reject reuse and verify actual provider bytes/type with invalid-asset cleanup before persistence. Typecheck, unit/API tests and build passed. Native Cloudinary signature remains one hour as documented provider deviation; never claimed <=300s. Real provider test pending credentials. Previous commit: 28f8e7d. Current task commit is recorded in Git history and the next progress entry.
