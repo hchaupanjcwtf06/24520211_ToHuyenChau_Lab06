@@ -54,7 +54,7 @@ Exercise 0.2 — Native FormData, Stable Keys & Delta Feed Sync (p.8; p.23)
 - [x] EX0.2-01 — fix(ex0): replace browser form-data dependency
   - Remove Node-only form-data imports from client, use native FormData for multipart operations and let browser set Content-Type boundary. Correct postDat typo with consistent typed variable; remove unused dependency only if no server consumer.
   - Accept: browser bundle builds, multipart body is valid, no ReferenceError or manual multipart boundary.
-- [ ] EX0.2-02 — feat(ex0): define strict post runtime contract
+- [x] EX0.2-02 — feat(ex0): define strict post runtime contract
   - Define PostSchema with _id, authorUid, username, caption, mediaUrl URL, createdAt ISO datetime; infer Post type, validate initial API collection and unknown event payloads.
   - Accept: valid payload accepted, invalid URL/date/missing fields rejected gracefully, no unsafe casts.
 - [ ] EX0.2-03 — fix(ex0): stabilize post rendering and semantic actions
@@ -129,3 +129,5 @@ Total	Eight sub-exercises	55
 - EX0.1-08: Added distinct Firebase factory reuse/missing-config/token/registration tests, schema identity rejection and whitespace checks, and explicit missing-root regression. Existing listener/dialog/submit tests retained. Strict typecheck, 11 Vitest tests and production build passed. Firebase calls mocked; no cloud/OAuth success claimed. Placeholder env and ignore rules established earlier, not counted twice. Previous commit: 8644979. Current task commit is recorded in Git history and the next progress entry.
 
 - EX0.2-01: Audited reference/new manifests: no Node form-data dependency or postDat typo existed. Added typed postData native multipart boundary with authenticated, abortable status-checked requests; shared JSON response parser for upcoming feed. Typecheck, 12 tests and build passed; multipart test confirms no manual Content-Type. Native auth FormData remains in use. Previous commit: 80611ef. Current task commit is recorded in Git history and the next progress entry.
+
+- EX0.2-02: Strict PostSchema validates all six fields, HTTP(S) URLs and ISO datetimes; initial API list and unknown deltas use safe runtime validation. Typecheck, 13 tests and production build passed, including malformed URLs/dates/missing identity rejection. Real feed API is implemented in ex1; current request failures will be surfaced by the hook. Previous commit: d59fa9a. Current task commit is recorded in Git history and the next progress entry.
