@@ -19,4 +19,6 @@ From the repository root, run `npm.cmd ci`, `npm.cmd run dev` (ex0 on loopback p
 
 `npm.cmd test -w ex0` runs Vitest in jsdom. Test doubles verify lifecycle and request boundaries; they are not evidence of real cloud authentication. Development locally reuses the reference's public web configuration through an ignored ex0/.env; this file is not part of a fresh clone.
 
+ex0 consumes `GET /api/v2/posts` and Pusher `posts/inserted`. Vite proxies `/api` to `127.0.0.1:3006` (ex1 API). Incoming valid deltas prepend in arrival order as prescribed; IDs deduplicate without replacing canonical cards. A late initial snapshot only fills missing posts. Reactions are local UI toggles. No existing Lab 5 chat sockets are altered.
+
 Cloud verification requires independently configured Firebase, Pusher, MongoDB and R2/S3; AI integrations require model credentials. No real-service success has been established. See [AI_FAILURE_AUDIT.md](AI_FAILURE_AUDIT.md) for actual AI failures and [AGENTS.md](AGENTS.md) for working rules.

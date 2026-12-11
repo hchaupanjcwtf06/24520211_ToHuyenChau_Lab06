@@ -26,3 +26,29 @@ it('retains live delta against a late initial GET and never refetches on events'
   view.unmount();
   expect(stop).toHaveBeenCalledOnce();
 });
+
+it('handles repeated/out-of-order deltas and ignores delivery after cleanup', async () => {
+  let receive: (payload: unknown) => void = () => {};
+  const services = { load: vi.fn(async () => [] as Post[]),
+    subscribe: (listener: typeof receive) => { receive = listener; return vi.fn(); } };
+  const view = renderHook(() => useSocialFeed(services));
+  await waitFor(() => expect(view.result.current.loading).toBe(false));
+  act(() => {
+    receive(post);
+    receive({ ...post, _id: 'older-arrival', createdAt: '2026-12-10T00:00:00Z' });
+    receive(post); receive(null);
+  });
+  expect(view.result.current.posts.map(item => item._id)).toEqual(['older-arrival', 'new']);
+  expect(services.load).toHaveBeenCalledOnce();
+  const snapshot = view.result.current.posts;
+  view.unmount();
+  act(() => receive({ ...post, _id: 'after-unmount' }));
+  expect(view.result.current.posts).toBe(snapshot);
+});
+
+it('surfaces a failed initial request instead of pretending an empty API succeeded', async () => {
+  const services = { load: vi.fn(async () => { throw new Error('synthetic 500'); }) };
+  const view = renderHook(() => useSocialFeed(services));
+  await waitFor(() => expect(view.result.current.loading).toBe(false));
+  expect(view.result.current.error).toContain('Không thể tải bảng tin');
+});

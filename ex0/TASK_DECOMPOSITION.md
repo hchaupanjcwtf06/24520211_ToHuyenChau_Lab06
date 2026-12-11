@@ -66,7 +66,7 @@ Exercise 0.2 — Native FormData, Stable Keys & Delta Feed Sync (p.8; p.23)
 - [x] EX0.2-05 — fix(ex0): clean up Pusher feed subscriptions
   - Use env public key/cluster, stable effect dependencies, channel.unbind_all(), unsubscribe('posts'), disconnect on unmount; cancel stale fetch via AbortController if applicable. Preserve other Lab 5 sockets separately.
   - Accept: repeated mounts/unmounts and StrictMode leave no leaked feed sockets/listeners; receiving events never reconnects.
-- [ ] EX0.2-06 — test(ex0): verify feed deduplication and browser request failures
+- [x] EX0.2-06 — test(ex0): verify feed deduplication and browser request failures
   - Add regression tests for repeated/out-of-order delta, malformed data, late initial fetch, teardown, multipart construction, response.ok/401/500 and cancellation. Use realistic fetch mocks including status and ok.
   - Accept: unit tests pass, no console warnings in tested feed flows.
 Dependency / execution order
@@ -137,3 +137,5 @@ Total	Eight sub-exercises	55
 - EX0.2-04: useSocialFeed validates unknown deltas, prepends via functional state and returns identical array for duplicate IDs; late initial snapshots merge with existing deltas. App renders hook status/errors/cards. Typecheck, 15 tests and build passed. Controlled late-GET/event test proves one GET and no lost or duplicate post. Production Pusher adapter follows EX0.2-05. Previous commit: ed808ea. Current task commit is recorded in Git history and the next progress entry.
 
 - EX0.2-05: Pusher-js adapter uses public env, TLS posts/inserted subscription, unbind_all/unsubscribe/disconnect; hook aborts initial GET and ignores stale callbacks. Stable services instantiated outside render. Vite proxies API to loopback port 3006. Typecheck, 16 tests and build passed; StrictMode verifies one live socket, zero after unmount and no event reconnect. Real provider broadcast not yet verified. Previous commit: eccdca5. Current task commit is recorded in Git history and the next progress entry.
+
+- EX0.2-06: Distinct regressions cover 401/500 successful-looking bodies, malformed JSON/schema, missing token before side effects, AbortSignal propagation, repeated/out-of-order arrival, post-unmount event and initial GET failure. All Vitest tests, strict typecheck and production build passed. All 14 planned ex0 tasks have separate implementation commits; real cloud integrations remain separately unverified. Previous commit: 4a1e8ff. Current task commit is recorded in Git history and the next progress entry.
