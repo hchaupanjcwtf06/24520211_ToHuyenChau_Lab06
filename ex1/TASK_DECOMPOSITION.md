@@ -35,7 +35,7 @@ Exercise 1.1 — Replacing legacy GridFS with presigned storage (p.10; pp.24–2
 - [x] EX1.1-03 — feat(ex1): implement typed client signing request
   - Build MediaUpload service requesting POST /api/v2/media/sign with MIME and size JSON, Firebase Bearer token. Validate response uploadUrl/publicUrl, check response.ok and handle 400/401/500; no undefined token.
   - Accept: valid request shape; unauthenticated or malformed response blocks binary upload.
-- [ ] EX1.1-04 — feat(ex1): validate media file selection and accessibility
+- [x] EX1.1-04 — feat(ex1): validate media file selection and accessibility
   - Label file input via useId, accept JPEG/PNG/WebP only; enforce positive size <=510241024 and MIME allowlist before signing. Provide errors and disabled state while uploading.
   - Accept: boundary size accepted, oversized/empty/unsupported files blocked, keyboard/label works.
 - [ ] EX1.1-05 — feat(ex1): upload binary directly to signed storage
@@ -116,3 +116,5 @@ Total	Eight sub-exercises	55
 - EX1.1-02: AWS modular S3/R2 adapter uses server-only validated config, signed Content-Type, 120s expiry, HEAD and bounded-avatar storage methods; no signing imports in client. Strict typecheck, real local AWS signature tests with synthetic keys and production build passed. Exact-origin CORS setup documented. Real bucket/CORS/PUT verification BLOCKED pending student storage configuration. Previous commit: b9a8fb2. Current task commit is recorded in Git history and the next progress entry.
 
 - EX1.1-03: Strict MIME/size JSON signing client obtains Firebase token, rejects missing auth and validates HTTPS upload/public response URLs. Shared status parser handles 400/401/500 before binary requests. Typecheck, all ex1 tests and production build passed, including request shape and malformed response cases. No real provider call claimed. Previous commit: ea6bc83. Current task commit is recorded in Git history and the next progress entry.
+
+- EX1.1-04: Reusable useId-labelled FilePicker enforces JPEG/PNG/WebP and positive size up to exactly 5,242,880 bytes, exposes errors and disabled state, clears invalid selection before signing. Typecheck, all ex1 tests and build passed; boundary/zero/oversize/unsupported/label checks included. Limit follows explicit student clarification. Previous commit: 79b6f81. Current task commit is recorded in Git history and the next progress entry.
