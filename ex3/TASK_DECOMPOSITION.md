@@ -103,5 +103,5 @@ Total	Eight sub-exercises	55
 ## Execution log
 
 - Planning: extracted verbatim exercise tasks and shared contracts from task.md. No implementation completed.
-- Baseline: workspace contains only task.md; no Lab 5 source, package manifests, lockfiles or existing Git repository. Waiting for the student to provide Lab 5 source or authorize a new implementation.
+- Baseline: initial workspace had only task.md. Student supplied Lab05_24520211 as a strictly read-only, Git-excluded reference. Read manifests and relevant auth/session/realtime/API/database sources; do not run writing commands in that directory. Planning commit: e2e5d27. Root governance and shared journal established before implementation (EX3.1-01/11 remain partial until final commands/results exist).
 - Commit tracking: each completed task records its commit in a later progress update (a commit cannot contain its own hash). Git history is authoritative.

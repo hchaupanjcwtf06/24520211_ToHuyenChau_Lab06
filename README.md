@@ -1,0 +1,18 @@
+# Lab06 · 24520211 · Tô Huyền Châu
+
+One repository, four exercise directories, one shared audit journal.
+
+| Exercise | Scope | Plan |
+| --- | --- | --- |
+| ex0 | Strict React, authentication, accessible dialogs and delta feed | [Tasks](ex0/TASK_DECOMPOSITION.md) |
+| ex1 | Direct storage upload and secured metadata API | [Tasks](ex1/TASK_DECOMPOSITION.md) |
+| ex2 | MCP inspections and bounded QA agent | [Tasks](ex2/TASK_DECOMPOSITION.md) |
+| ex3 | Governance, CI, E2E and defense preparation | [Tasks](ex3/TASK_DECOMPOSITION.md) |
+
+Implementation is in progress. Checked tasks and recorded test results, rather than the planned count, determine completion. Plans target 14/14/15/12 task commits respectively, plus genuine setup changes.
+
+The local `Lab05_24520211/` reference and `task.md` are excluded from this repository. The reference is never modified. Relevant sources are Lab 5 exercise 3's modular auth, session effect, realtime cleanup and API status handling, and exercise 1's shared Mongoose connection and async Express routes. Lab 6 adds the requested credential forms, post feed, upload security and developer MCP rather than claiming those existed in Lab 5.
+
+Use Node 24 and `npm.cmd` on Windows (PowerShell's npm.ps1 is disabled). Setup/run/check commands will be added alongside their actual packages. No commands should run inside the read-only reference.
+
+Cloud verification requires independently configured Firebase, Pusher, MongoDB and R2/S3; AI integrations require model credentials. No real-service success has been established. See [AI_FAILURE_AUDIT.md](AI_FAILURE_AUDIT.md) for actual AI failures and [AGENTS.md](AGENTS.md) for working rules.
