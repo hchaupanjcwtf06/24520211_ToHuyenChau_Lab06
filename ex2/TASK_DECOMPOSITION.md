@@ -47,7 +47,7 @@ Exercise 2.1 — Custom MCP Server v2 (p.13; p.26; p.28)
 - [x] EX2.1-07 — feat(ex2): secure local Streamable HTTP transport
   - Expose local MCP endpoint using verified SDK transport; bind 127.0.0.1; strict explicit Origin allowlist, reject mismatch 403 before tool execution; handle missing Origin according to documented local client policy, never wildcard; close connections on shutdown.
   - Accept: valid origin works, invalid origin 403, no public bind, protocol frames valid. This supports EX2.2 remote transport test locally, not bonus remote PR reviewer.
-- [ ] EX2.1-08 — test(ex2): validate MCP schemas transports and error recovery
+- [x] EX2.1-08 — test(ex2): validate MCP schemas transports and error recovery
   - Run actual local MCP client initialize/list/call over stdio and HTTP; test invalid inputs, structuredContent/outputSchema, secret redaction, path escapes, bad origin and process survival. Keep transport tests deterministic.
   - Accept: real protocol tests pass, no mock-only claim of protocol compliance.
 Exercise 2.2 — ToolLoopAgent, Playwright MCP & DevTools MCP (p.14; p.27)
@@ -127,3 +127,5 @@ Total	Eight sub-exercises	55
 - EX2.1-06: Actual v2 StdioServerTransport entry binds explicit repo root, keeps stdout JSON-RPC only and closes on shutdown/EOF. Shared tool wrapper returns sanitized isError text for expected runtime failures without leaking filesystem details. Typecheck, real-client missing-file/invalid-input/recovery tests and build passed. Separate process-level stdio verification follows transport test task. Previous commit: b50c333. Current task commit is recorded in Git history and the next progress entry.
 
 - EX2.1-07: Actual v2 createMcpHandler plus compatible Node adapter 2.1.2 serves loopback only with exact Host/full Origin validation, CLI missing-Origin policy and 32 KiB buffering cap. Typecheck, real HTTP origin/frame test and all previous tests/build passed. Fixed unavailable adapter version assumption, strict IncomingMessage view, and raw test handling of legitimate Streamable HTTP SSE frames. No legacy SSE transport. Previous commit: ae2ea26. Current task commit is recorded in Git history and the next progress entry.
+
+- EX2.1-08: Real SDK Client initializes/lists/calls spawned compiled stdio server and loopback Streamable HTTP, validates all output schemas, planted JSX findings, redacted source, path denial and recovery after errors. Existing invalid-input/junction/env/origin tests retained. Strict typecheck, build and full MCP suite passed; no mock-only protocol claim. Previous commit: 806a8e9. Current task commit is recorded in Git history and the next progress entry.

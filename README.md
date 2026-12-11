@@ -46,4 +46,8 @@ API: `npm.cmd run server -w ex1` loads ex1/.env and binds loopback port 3006. It
 
 ex2 MCP package lives at `ex2/packages/mcp-audit-server`. Run `npm.cmd run typecheck -w @lab06/mcp-audit-server` and `npm.cmd run build -w @lab06/mcp-audit-server`. The package uses the actual v2.5.0 SDK root export, strict TypeScript and Zod 4; it does not import the legacy v1 SDK or SSE transport. Stdio and loopback HTTP commands are added with their transport tasks.
 
+Run MCP stdio with `npm.cmd start -w @lab06/mcp-audit-server` or HTTP with `npm.cmd run start:http -w @lab06/mcp-audit-server` after building. MCP_REPO_ROOT optionally selects an absolute root; otherwise the entry derives this repository root. HTTP binds `127.0.0.1:3333/mcp`, validates exact Host and the explicit full-origin allowlist (5173/5174/3333 on 127.0.0.1), and permits absent Origin for local non-browser clients. It is not a remote public endpoint. SDK server 2.5.0 uses independently released Node adapter 2.1.2. Streamable HTTP may encode response frames as SSE; no legacy SSEServerTransport is used.
+
+`npm.cmd test -w @lab06/mcp-audit-server` builds first, then runs real SDK clients over a spawned stdio process and loopback HTTP, alongside boundary/Git/JSX fixture tests. Tools return structured schemas and redacted static findings; they do not execute source instructions or claim full WCAG compliance.
+
 Cloud verification requires independently configured Firebase, Pusher, MongoDB and R2/S3; AI integrations require model credentials. No real-service success has been established. See [AI_FAILURE_AUDIT.md](AI_FAILURE_AUDIT.md) for actual AI failures and [AGENTS.md](AGENTS.md) for working rules.

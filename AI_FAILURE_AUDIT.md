@@ -67,7 +67,7 @@ For each actual implementation failure, record date, exact prompt/context, fault
 - Faulty command: `npm install @modelcontextprotocol/node@2.5.0`.
 - Root cause: assumed all independently published SDK packages share the server release number; npm returned ETARGET and no matching version.
 - Fix: query adapter metadata and install its actual compatible published release, pinned by npm; validate typecheck and actual local HTTP frames. No fictional version or legacy transport substituted.
-- Remediation hash/checks: pending EX2.1-07.
+- Remediation hash/checks: 806a8e9; strict typecheck, five MCP tests and build passed.
 
 - The compatible adapter also exposed a strict typing mismatch: passing Node IncomingMessage directly failed TS2379 because Node declares `method: string | undefined` while the adapter's optional property excludes explicit undefined. A small structural request view supplies guarded string method/url and the original headers/async iterator, preserving strict flags. Adapter request buffering is explicitly capped at 32 KiB.
 

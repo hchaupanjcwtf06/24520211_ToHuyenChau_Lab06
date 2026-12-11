@@ -9,7 +9,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build": "tsc -p tsconfig.build.json",
-    "test": "vitest run",
+    "test": "npm run build && vitest run",
     "start": "node dist/stdio.js",
     "start:http": "node dist/http-cli.js"
   },
