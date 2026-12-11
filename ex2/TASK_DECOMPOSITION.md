@@ -44,7 +44,7 @@ Exercise 2.1 — Custom MCP Server v2 (p.13; p.26; p.28)
 - [x] EX2.1-06 — feat(ex2): implement recoverable MCP errors and stdio transport
   - Connect StdioServerTransport; diagnostics stderr only, stdout JSON-RPC only. Catch expected runtime errors and return isError:true with text content; provide schema-consistent success outputs. Handle shutdown and resource cleanup.
   - Accept: missing file/validation errors do not crash process; subsequent call succeeds; no log contamination of stdout.
-- [ ] EX2.1-07 — feat(ex2): secure local Streamable HTTP transport
+- [x] EX2.1-07 — feat(ex2): secure local Streamable HTTP transport
   - Expose local MCP endpoint using verified SDK transport; bind 127.0.0.1; strict explicit Origin allowlist, reject mismatch 403 before tool execution; handle missing Origin according to documented local client policy, never wildcard; close connections on shutdown.
   - Accept: valid origin works, invalid origin 403, no public bind, protocol frames valid. This supports EX2.2 remote transport test locally, not bonus remote PR reviewer.
 - [ ] EX2.1-08 — test(ex2): validate MCP schemas transports and error recovery
@@ -125,3 +125,5 @@ Total	Eight sub-exercises	55
 - EX2.1-05: audit_wcag_buttons uses the actual TypeScript JSX parser, reports clickable divs/unnamed buttons/explicit toggle state locations, and accepts semantic named controls. Static/dynamic limitations explicit. TypeScript parser is a runtime dependency. Typecheck, planted JSX fixture plus protocol/boundary/env tests and build passed; no full WCAG claim. Previous commit: 53ad474. Current task commit is recorded in Git history and the next progress entry.
 
 - EX2.1-06: Actual v2 StdioServerTransport entry binds explicit repo root, keeps stdout JSON-RPC only and closes on shutdown/EOF. Shared tool wrapper returns sanitized isError text for expected runtime failures without leaking filesystem details. Typecheck, real-client missing-file/invalid-input/recovery tests and build passed. Separate process-level stdio verification follows transport test task. Previous commit: b50c333. Current task commit is recorded in Git history and the next progress entry.
+
+- EX2.1-07: Actual v2 createMcpHandler plus compatible Node adapter 2.1.2 serves loopback only with exact Host/full Origin validation, CLI missing-Origin policy and 32 KiB buffering cap. Typecheck, real HTTP origin/frame test and all previous tests/build passed. Fixed unavailable adapter version assumption, strict IncomingMessage view, and raw test handling of legitimate Streamable HTTP SSE frames. No legacy SSE transport. Previous commit: ae2ea26. Current task commit is recorded in Git history and the next progress entry.

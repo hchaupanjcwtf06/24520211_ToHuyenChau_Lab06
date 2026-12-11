@@ -10,9 +10,11 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",
-    "start": "node dist/stdio.js"
+    "start": "node dist/stdio.js",
+    "start:http": "node dist/http-cli.js"
   },
   "dependencies": {
+    "@modelcontextprotocol/node": "2.1.2",
     "@modelcontextprotocol/server": "2.5.0",
     "typescript": "5.9.3",
     "zod": "4.6.7"

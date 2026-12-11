@@ -60,3 +60,15 @@ For each actual implementation failure, record date, exact prompt/context, fault
 - Observed result: the 68-byte input was returned as a 67-byte PNG; the live check failed and cleanup succeeded. No real upload success was claimed from that failed run.
 - Fix: verify public ID, positive actual provider size <=5 MiB and PNG format, then compare the authenticated resource lookup's bytes to the upload response's bytes. This verifies the actual stored asset rather than assuming byte-preserving processing.
 - Rerun: real signed upload, authenticated resource verification and temporary asset cleanup all passed. Remediation hash: 0972566.
+
+## 2026-12-11 — MCP adapter release number assumption
+
+- Context: EX2.1-07 selected the official Node HTTP adapter for server SDK 2.5.0.
+- Faulty command: `npm install @modelcontextprotocol/node@2.5.0`.
+- Root cause: assumed all independently published SDK packages share the server release number; npm returned ETARGET and no matching version.
+- Fix: query adapter metadata and install its actual compatible published release, pinned by npm; validate typecheck and actual local HTTP frames. No fictional version or legacy transport substituted.
+- Remediation hash/checks: pending EX2.1-07.
+
+- The compatible adapter also exposed a strict typing mismatch: passing Node IncomingMessage directly failed TS2379 because Node declares `method: string | undefined` while the adapter's optional property excludes explicit undefined. A small structural request view supplies guarded string method/url and the original headers/async iterator, preserving strict flags. Adapter request buffering is explicitly capped at 32 KiB.
+
+- Initial raw HTTP test incorrectly called response.json() on an SDK Streamable HTTP response encoded as SSE (`Unexpected token e, event: message`). Corrected the test to inspect the actual frame text; full SDK-client decoding is covered next. Streamable HTTP may carry SSE frames; this does not use the prohibited legacy SSEServerTransport. Removed unnecessary responseMode override and its SDK warning.
