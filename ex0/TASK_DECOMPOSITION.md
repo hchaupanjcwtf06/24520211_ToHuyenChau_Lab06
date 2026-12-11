@@ -29,7 +29,7 @@ Exercise 0.1 — React 19 createRoot, TS Strict & Auth Hygiene (p.7; p.23)
 - [x] EX0.1-01 — chore(ex0): upgrade React runtime and root entry
   - Inspect dependencies and entry point; align react/react-dom 19 and compatible types. Replace ReactDOM.render with createRoot from react-dom/client, guard missing root, render App under StrictMode. Update lockfile.
   - Accept: app mounts, missing-root failure is explicit, no removed mount API in runtime code, production build succeeds.
-- [ ] EX0.1-02 — chore(ex0): enable strict TypeScript compilation
+- [x] EX0.1-02 — chore(ex0): enable strict TypeScript compilation
   - Configure tsconfig strict mode and Vite TS entry; migrate affected JS/JSX to TS/TSX with typed events, props and environment declarations. Avoid any, ts-ignore and disabling strict flags to conceal errors.
   - Accept: tsc --noEmit passes for migrated app; no missing runtime imports; report baseline unrelated failures separately.
 - [ ] EX0.1-03 — feat(ex0): define typed credential and registration schemas
@@ -113,3 +113,5 @@ Total	Eight sub-exercises	55
 
 - EX0.1-01: React/react-dom 19.3.1, createRoot, explicit missing-root error and StrictMode implemented. npm install and production build passed. Lab 5 already used createRoot; Lab 6 adds guard and StrictMode. Browser mount/guard regression assertions follow in EX0.1-08. No baseline package scripts existed. Governance commit: 62d27ce.
 - Student clarification: use 5 MiB (5,242,880 bytes), not the malformed 510241024 figure. External services will be configured with the student when needed.
+
+- EX0.1-02: Migrated all runtime JSX to TSX; strict plus unchecked-index and exact-optional checks enabled without skipLibCheck or suppressions. Typecheck and production build passed. Updated Vite to registry-verified 8.4.2; npm install and production audit report zero vulnerabilities. React 19 compatible types pinned. No lint/test scripts exist yet. Previous commit: 4f0ab49. Current task commit is recorded in Git history and the next progress entry.

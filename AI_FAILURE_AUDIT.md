@@ -9,3 +9,11 @@ No implementation failures observed yet. No cloud, OAuth, model or hosted CI ver
 Environment observations: the first task.md read used PowerShell's default decoding and displayed mojibake; rereading with `-Encoding UTF8` returned the original text correctly. Running `npm` selected the blocked npm.ps1; subsequent commands use npm.cmd. Neither observation changed source files or required a remediation code commit.
 
 For each actual implementation failure, record date, exact prompt/context, faulty snippet with secrets redacted, root cause, verified correction, remediation commit hash and actual test result. A remediation hash is recorded after that commit exists.
+
+## 2026-12-11 — Outdated initial build-tool selection
+
+- Prompt/context: user requested “theo sát yêu cầu đề” and task.md requires verified compatible releases. EX0.1-01 initially selected `"vite": "7.3.1"` before the latest package metadata request completed.
+- Faulty snippet: `"devDependencies": { "vite": "7.3.1" }`.
+- Root cause: used an older known release instead of waiting for current metadata. npm install reported two vulnerabilities (one low, one high); no specific advisory attribution is claimed here.
+- Correction: use registry-verified Vite 8.4.2 under installed Node 24.22.0, with TypeScript 5.9.3 and compatible React 19 types. npm install reports zero vulnerabilities; production-only npm audit also reports zero.
+- Remediation commit: pending EX0.1-02 commit; typecheck/build result will be recorded with that task.
