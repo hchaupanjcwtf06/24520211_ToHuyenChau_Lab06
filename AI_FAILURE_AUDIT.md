@@ -90,3 +90,9 @@ For each actual implementation failure, record date, exact prompt/context, fault
 ## 2026-12-11 — Browser fixture module resolution
 
 - EX2.2-04 initially included Vite browser JSX under the QA NodeNext configuration, causing TS2835 extension diagnostics. Browser and Node modules need different resolution modes. Added a strict Bundler fixture configuration and made the package typecheck run both configurations; no source is silently excluded from checking. Typecheck and actual headless Playwright MCP tests passed (8 QA tests total).
+
+## 2026-12-11 — DevTools entry point and metric availability
+
+- EX2.2-05 tried an outdated build/src entry path and received MODULE_NOT_FOUND. Read the actual installed package bin and use that metadata at runtime instead of assuming layout. Verified actual tool schemas including required pageId.
+- Initial live headless test assumed LCP always exists; actual PerformanceObserver returned no LCP entry while navigation/resource timings and byte counts were present. That assertion failed. Added explicit unavailable status and retained checks for actual diagnostic console error, network request and byte fields. INP likewise remains unavailable without qualifying interactions; no metric invented.
+- Remediation hash and rerun results follow in decomposition/task history.
