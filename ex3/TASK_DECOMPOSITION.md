@@ -29,7 +29,7 @@ Exercise 3.1 — AGENTS.md standard & verification CI gates (p.15; p.27; p.33)
 - [x] EX3.1-01 — docs(ex3): establish root AGENTS governance contract
   - Create/update AGENTS.md at root: actual setup, approved stack, code style, test commands, boundaries, PR/commit rules, prohibited legacy patterns, secrets, approval and loop limits. Establish initial minimal rules before EX0 if missing, then finalize here.
   - Accept: commands match package scripts; no fabricated paths or credentials; nearest-file precedence explained.
-- [ ] EX3.1-02 — docs(ex3): scope agent rules for monorepo packages
+- [x] EX3.1-02 — docs(ex3): scope agent rules for monorepo packages
   - Where packages exist, add meaningful local AGENTS.md overrides for web/API/MCP with specific test commands and write restrictions; don't duplicate root rules or invent packages.
   - Accept: nearest applicable rules are discoverable and consistent; if single-package repo, document root-only scoping and mark verified-existing if no change needed.
 - [ ] EX3.1-03 — chore(ex3): standardize strict typecheck scripts
@@ -107,3 +107,5 @@ Total	Eight sub-exercises	55
 - Commit tracking: each completed task records its commit in a later progress update (a commit cannot contain its own hash). Git history is authoritative.
 
 - EX3.1-01: Finalized root governance with actual workspace setup/check commands, typed/runtime/semantic conventions, prohibited legacy patterns, API/storage boundaries, approved QA-only compiler exception, dependency blocker, exact patch approval and review ownership. Verified all referenced package check scripts exist and diff check passed. Initial minimal governance was established before EX0; this is its substantive finalization, counted once. Previous commit: a9b56d3. Current task commit is recorded in Git history and the next progress entry.
+
+- EX3.1-02: Added nearest-file web, upload/API, QA-host and MCP rules using real package paths and check commands. Rules refine shared export lifecycle, browser/server boundary, real service checks, human-only review, strict exception scope and protocol/inspection constraints. Reviewed consistency with parent rules; diff check passed. Documentation-only task; no fabricated runtime test claim. Previous commit: bd88d58. Current task commit is recorded in Git history and the next progress entry.
