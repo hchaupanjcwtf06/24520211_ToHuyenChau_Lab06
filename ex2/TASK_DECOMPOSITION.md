@@ -29,7 +29,7 @@ Exercise 2.1 — Custom MCP Server v2 (p.13; p.26; p.28)
 - [x] EX2.1-01 — chore(ex2): initialize strict MCP server package
   - Create/reuse packages/mcp-audit-server with TypeScript strict, verified @modelcontextprotocol/server v2 and zod/v4, scripts and lockfile. Use actual supported imports; no legacy server.tool or SSEServerTransport.
   - Accept: package builds and resolves verified SDK; report version/API blocker if required package unavailable.
-- [ ] EX2.1-02 — feat(ex2): register typed MCP tool contracts
+- [x] EX2.1-02 — feat(ex2): register typed MCP tool contracts
   - Instantiate McpServer; use registerTool(name,{description,inputSchema,outputSchema},handler). Define structured outputs for minimal project inspection tools; use readOnlyHint where supported, typed content and structuredContent.
   - Accept: tools/list exposes deterministic schemas and valid tools/call result; no missing output schema.
 - [ ] EX2.1-03 — feat(ex2): constrain developer tools to workspace boundaries
@@ -115,3 +115,5 @@ Total	Eight sub-exercises	55
 - Commit tracking: each completed task records its commit in a later progress update (a commit cannot contain its own hash). Git history is authoritative.
 
 - EX2.1-01: Verified actual @modelcontextprotocol/server 2.5.0 root imports and Zod4; strict NodeNext package builds to dist. Typecheck, build and compiled factory instantiate/close smoke check passed. No v1 SDK, server.tool or legacy SSE transport. ex1 final verification/remediation commit: 0972566. Previous commit: 0972566. Current task commit is recorded in Git history and the next progress entry.
+
+- EX2.1-02: project_info registers strict input/output schemas, read-only annotations, typed text and structuredContent. Real SDK Client over linked in-memory transport initializes/lists/calls and checks output schema plus invalid-argument rejection. Typecheck, protocol contract test and build passed. Source/package metadata treated as untrusted data, not instructions. Previous commit: 769040c. Current task commit is recorded in Git history and the next progress entry.
