@@ -20,6 +20,11 @@ it('exposes deterministic input/output schemas and structured output through a r
     expect(ProjectInfoSchema.parse(result.structuredContent)).toEqual({ name: 'fixture', workspaces: ['web'], readOnly: true });
     const invalid = await client.callTool({ name: 'project_info', arguments: { unknown: true } });
     expect(invalid.isError).toBe(true);
+    const missing = await client.callTool({ name: 'read_source', arguments: { path: 'missing.ts' } });
+    expect(missing.isError).toBe(true);
+    expect(JSON.stringify(missing)).not.toContain(root);
+    const recovery = await client.callTool({ name: 'project_info', arguments: {} });
+    expect(recovery.isError).not.toBe(true);
   } finally {
     await client.close(); await server.close();
     if (!resolve(root).startsWith(resolve(tmpdir()) + sep)) throw new Error('Unsafe fixture cleanup');

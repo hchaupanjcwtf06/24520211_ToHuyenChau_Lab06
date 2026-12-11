@@ -41,7 +41,7 @@ Exercise 2.1 — Custom MCP Server v2 (p.13; p.26; p.28)
 - [x] EX2.1-05 — feat(ex2): implement semantic button inspection tool
   - Minimal audit_wcag_buttons helper checks JSX clickable divs and missing accessible labels/names/ARIA on buttons; prefer parser over fragile regex for JSX. Distinguish static findings from live WCAG compliance.
   - Accept: deliberate fixture violations returned with location; valid semantic button accepted. Tool supports EX2.2 QA loop, not separate Sprint deliverable.
-- [ ] EX2.1-06 — feat(ex2): implement recoverable MCP errors and stdio transport
+- [x] EX2.1-06 — feat(ex2): implement recoverable MCP errors and stdio transport
   - Connect StdioServerTransport; diagnostics stderr only, stdout JSON-RPC only. Catch expected runtime errors and return isError:true with text content; provide schema-consistent success outputs. Handle shutdown and resource cleanup.
   - Accept: missing file/validation errors do not crash process; subsequent call succeeds; no log contamination of stdout.
 - [ ] EX2.1-07 — feat(ex2): secure local Streamable HTTP transport
@@ -123,3 +123,5 @@ Total	Eight sub-exercises	55
 - EX2.1-04: Bounded static scanner reports secret literal/dead endpoint categories and Git tracked/unignored .env metadata without reading .env values or returning snippets. Public Firebase config is not automatically secret. Typecheck, synthetic-secret/Git-ignore protocol and boundary tests plus build passed. No real credential values printed; static heuristic limitations explicit. Previous commit: f6b2d81. Current task commit is recorded in Git history and the next progress entry.
 
 - EX2.1-05: audit_wcag_buttons uses the actual TypeScript JSX parser, reports clickable divs/unnamed buttons/explicit toggle state locations, and accepts semantic named controls. Static/dynamic limitations explicit. TypeScript parser is a runtime dependency. Typecheck, planted JSX fixture plus protocol/boundary/env tests and build passed; no full WCAG claim. Previous commit: 53ad474. Current task commit is recorded in Git history and the next progress entry.
+
+- EX2.1-06: Actual v2 StdioServerTransport entry binds explicit repo root, keeps stdout JSON-RPC only and closes on shutdown/EOF. Shared tool wrapper returns sanitized isError text for expected runtime failures without leaking filesystem details. Typecheck, real-client missing-file/invalid-input/recovery tests and build passed. Separate process-level stdio verification follows transport test task. Previous commit: b50c333. Current task commit is recorded in Git history and the next progress entry.
