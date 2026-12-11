@@ -7,10 +7,12 @@ import { PostList } from './feed/PostList';
 import { createFeedApi } from './feed/api';
 import { useSocialFeed } from './feed/useSocialFeed';
 import type { FeedServices } from './feed/useSocialFeed';
+import type { ReactNode } from 'react';
 
 const initialFeed: FeedServices = { load: createFeedApi() };
 
-export function App({ auth, feed = initialFeed }: { auth: AuthService; feed?: FeedServices }) {
+export function App({ auth, feed = initialFeed, renderComposer }: { auth: AuthService; feed?: FeedServices;
+  renderComposer?: (context: { auth: AuthService; insert: (post: unknown) => void }) => ReactNode }) {
   const session = useSession(auth);
   const timeline = useSocialFeed(feed);
   const [mode, setMode] = useState<'login' | 'register' | null>(null);
@@ -34,6 +36,7 @@ export function App({ auth, feed = initialFeed }: { auth: AuthService; feed?: Fe
       : <p>{session.user ? `Xin chào, ${session.user.displayName ?? session.user.email ?? 'bạn'}` : 'Bạn chưa đăng nhập.'}</p>}
     {session.error && <p role="alert">{session.error}</p>}
     {accountError && <p role="alert">{accountError}</p>}
+    {session.user && renderComposer?.({ auth, insert: timeline.insert })}
     {timeline.loading && <p role="status">Đang tải bảng tin…</p>}
     {timeline.error && <p role="alert">{timeline.error}</p>}
     {!feed.subscribe && <p>Chưa cấu hình cập nhật trực tiếp.</p>}
