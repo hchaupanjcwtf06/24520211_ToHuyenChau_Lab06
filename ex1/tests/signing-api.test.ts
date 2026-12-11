@@ -1,21 +1,11 @@
 import request from 'supertest';
-import { expect, it, vi } from 'vitest';
+import { expect, it } from 'vitest';
 import { createApp } from '../server/app';
 import { createSigningRouter } from '../server/signing';
 import { UploadGrants } from '../server/grants';
-import type { StorageAdapter } from '../server/storage';
-import { createStorage } from '../server/storage';
 import { MAX_MEDIA_BYTES } from '../src/media/contracts';
 
-export function storageFixture() {
-  const realSigner = createStorage({ CLOUDINARY_CLOUD_NAME: 'fixture', CLOUDINARY_API_KEY: 'synthetic-key', CLOUDINARY_API_SECRET: 'synthetic-secret' });
-  return { ...realSigner, sign: vi.fn(realSigner.sign), inspect: vi.fn(async () => ({ size: 12, mime: 'image/png' })),
-    remove: vi.fn(async () => {}), putAvatar: vi.fn(async () => {}) } satisfies StorageAdapter;
-}
-export const verifyFixture = async (token: string) => {
-  if (token !== 'synthetic-valid') throw new Error('Invalid fixture');
-  return { uid: 'canonical/user', name: 'Chau' };
-};
+import { storageFixture, verifyFixture } from './server-fixtures';
 it('requires auth and strict MIME/size JSON before issuing a scoped signature', async () => {
   const storage = storageFixture(); const grants = new UploadGrants(storage);
   const app = createApp({ routes: createSigningRouter(verifyFixture, grants) });

@@ -1,5 +1,6 @@
 import mongoose, { Schema } from 'mongoose';
 import { Router } from 'express';
+import { z } from 'zod/v4';
 import { PostSchema } from '../../ex0/src/feed/schema';
 import type { Post } from '../../ex0/src/feed/schema';
 
@@ -21,15 +22,18 @@ function canonical(post: StoredPost): Post {
     caption: post.caption, mediaUrl: post.mediaUrl, createdAt: post.createdAt.toISOString() });
 }
 export interface PostRepository {
-  list: () => Promise<Post[]>;
+  list: (authorUid?: string) => Promise<Post[]>;
   create: (input: Omit<Post, '_id' | 'createdAt'>) => Promise<Post>;
 }
 export const mongoPosts: PostRepository = {
-  async list() { return (await MongoPost.find().sort({ createdAt: -1, _id: -1 }).limit(20).lean()).map(canonical); },
+  async list(authorUid) { return (await MongoPost.find(authorUid ? { authorUid } : {}).sort({ createdAt: -1, _id: -1 }).limit(20).lean()).map(canonical); },
   async create(input) { return canonical((await MongoPost.create(input)).toObject()); },
 };
 export function createPostsReadRouter(repository: PostRepository = mongoPosts) {
   const router = Router();
-  router.get('/posts', async (_req, res) => { res.json(await repository.list()); });
+  router.get('/posts', async (req, res) => {
+    const query = z.strictObject({ authorUid: z.string().min(1).max(128).optional() }).parse(req.query);
+    res.json(await repository.list(query.authorUid));
+  });
   return router;
 }
