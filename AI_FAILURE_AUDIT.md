@@ -51,7 +51,7 @@ For each actual implementation failure, record date, exact prompt/context, fault
 - Root cause: a 20-byte malformed JPEG ending in a scan marker advanced offset to 20, throwing RangeError instead of the intended HTTP 400.
 - Bug-first result: `vitest run tests/image-bytes.test.ts` failed 1 of 3 tests; expected HttpError, received ERR_OUT_OF_RANGE.
 - Fix: reject the marker when `offset + 2 > buffer.length` before reading its length. Maintain the regression test; no malformed content is persisted.
-- Remediation hash/results: pending EX1.2-08 full checks.
+- Remediation hash/results: 0972566; full ex1 unit/API checks, isolated real MongoDB tests, strict typecheck, production build and local-secret bundle scan passed.
 
 ## 2026-12-11 — Overstrict live Cloudinary fixture byte assertion
 
@@ -59,4 +59,4 @@ For each actual implementation failure, record date, exact prompt/context, fault
 - Faulty snippet: `asset.bytes !== bytes.length` treated any provider processing as failure.
 - Observed result: the 68-byte input was returned as a 67-byte PNG; the live check failed and cleanup succeeded. No real upload success was claimed from that failed run.
 - Fix: verify public ID, positive actual provider size <=5 MiB and PNG format, then compare the authenticated resource lookup's bytes to the upload response's bytes. This verifies the actual stored asset rather than assuming byte-preserving processing.
-- Rerun: real signed upload, authenticated resource verification and temporary asset cleanup all passed. Remediation hash will be EX1.2-08.
+- Rerun: real signed upload, authenticated resource verification and temporary asset cleanup all passed. Remediation hash: 0972566.

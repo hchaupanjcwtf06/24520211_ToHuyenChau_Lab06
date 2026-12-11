@@ -26,7 +26,7 @@ Contract decisions and ambiguities
 8. Supporting contracts use alternate names useSocialFeed / usePusherDelta, MediaUpload / ImageUpload. Reuse one implementation with consistent naming, not duplicated hooks or sockets.
 Exercise 2 — Developer MCP and bounded QA agent (15 planned commits)
 Exercise 2.1 — Custom MCP Server v2 (p.13; p.26; p.28)
-- [ ] EX2.1-01 — chore(ex2): initialize strict MCP server package
+- [x] EX2.1-01 — chore(ex2): initialize strict MCP server package
   - Create/reuse packages/mcp-audit-server with TypeScript strict, verified @modelcontextprotocol/server v2 and zod/v4, scripts and lockfile. Use actual supported imports; no legacy server.tool or SSEServerTransport.
   - Accept: package builds and resolves verified SDK; report version/API blocker if required package unavailable.
 - [ ] EX2.1-02 — feat(ex2): register typed MCP tool contracts
@@ -113,3 +113,5 @@ Total	Eight sub-exercises	55
 - Planning: extracted verbatim exercise tasks and shared contracts from task.md. No implementation completed.
 - Baseline: initial workspace had only task.md. Student supplied Lab05_24520211 as a strictly read-only, Git-excluded reference. Read manifests and relevant auth/session/realtime/API/database sources; do not run writing commands in that directory. Planning commit: e2e5d27. Root governance and shared journal established before implementation (EX3.1-01/11 remain partial until final commands/results exist).
 - Commit tracking: each completed task records its commit in a later progress update (a commit cannot contain its own hash). Git history is authoritative.
+
+- EX2.1-01: Verified actual @modelcontextprotocol/server 2.5.0 root imports and Zod4; strict NodeNext package builds to dist. Typecheck, build and compiled factory instantiate/close smoke check passed. No v1 SDK, server.tool or legacy SSE transport. ex1 final verification/remediation commit: 0972566. Previous commit: 0972566. Current task commit is recorded in Git history and the next progress entry.
