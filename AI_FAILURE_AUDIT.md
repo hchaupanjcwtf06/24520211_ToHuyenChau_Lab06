@@ -16,4 +16,12 @@ For each actual implementation failure, record date, exact prompt/context, fault
 - Faulty snippet: `"devDependencies": { "vite": "7.3.1" }`.
 - Root cause: used an older known release instead of waiting for current metadata. npm install reported two vulnerabilities (one low, one high); no specific advisory attribution is claimed here.
 - Correction: use registry-verified Vite 8.4.2 under installed Node 24.22.0, with TypeScript 5.9.3 and compatible React 19 types. npm install reports zero vulnerabilities; production-only npm audit also reports zero.
-- Remediation commit: pending EX0.1-02 commit; typecheck/build result will be recorded with that task.
+- Remediation commit: d6a5b68. EX0.1-02 typecheck and production build passed.
+
+## 2026-12-11 — Firebase configuration narrowing
+
+- Prompt/context: task.md EX0.1-04 under strict TypeScript with exactOptionalPropertyTypes enabled.
+- Faulty snippet: `if (Object.values(config).some(value => !value?.trim())) throw ...; initializeApp(config, 'lab06')`.
+- Root cause: runtime array validation does not narrow each optional config property from `string | undefined` to string. Typecheck failed with TS2769 before any commit or live request.
+- Fix: Zod safeParse validates and infers all required config strings; only parsed.data reaches initializeApp. Invalid configuration raises a sanitized message without echoing values. Strict flags remain enabled.
+- Remediation commit: pending EX0.1-04; rerun typecheck/build before committing and record the hash in the next task entry.

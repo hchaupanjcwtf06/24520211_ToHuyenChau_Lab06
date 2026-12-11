@@ -15,4 +15,6 @@ The local `Lab05_24520211/` reference and `task.md` are excluded from this repos
 
 Use Node 24 and `npm.cmd` on Windows (PowerShell's npm.ps1 is disabled). Setup/run/check commands will be added alongside their actual packages. No commands should run inside the read-only reference.
 
+From the repository root, run `npm.cmd ci`, `npm.cmd run dev` (ex0 on loopback port 5173), `npm.cmd run typecheck -w ex0`, and `npm.cmd run build`. Copy `ex0/.env.example` to ignored `ex0/.env` and enter your public Firebase web configuration. Enable Email/Password and Google providers in Firebase Authentication and authorize the development domain. Firebase Admin credentials must never appear in this file. Missing configuration produces an explicit setup message. Real authentication remains unverified until the student configures a project.
+
 Cloud verification requires independently configured Firebase, Pusher, MongoDB and R2/S3; AI integrations require model credentials. No real-service success has been established. See [AI_FAILURE_AUDIT.md](AI_FAILURE_AUDIT.md) for actual AI failures and [AGENTS.md](AGENTS.md) for working rules.

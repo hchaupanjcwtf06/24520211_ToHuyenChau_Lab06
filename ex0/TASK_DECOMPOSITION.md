@@ -35,7 +35,7 @@ Exercise 0.1 — React 19 createRoot, TS Strict & Auth Hygiene (p.7; p.23)
 - [x] EX0.1-03 — feat(ex0): define typed credential and registration schemas
   - Define credential/registration interfaces and Zod schemas for the actual login/register fields. Infer types where appropriate; validate required fields, email and applicable password rules; never trim passwords or log them.
   - Accept: valid inputs parse, invalid inputs return field errors, invalid payload never reaches auth request.
-- [ ] EX0.1-04 — refactor(ex0): migrate Firebase to modular SDK
+- [x] EX0.1-04 — refactor(ex0): migrate Firebase to modular SDK
   - Reuse one Firebase app/auth instance via initializeApp/getAuth and modular sign-in/register/sign-out APIs used by existing UI. Read public Firebase configuration from Vite env; no v8 namespaces.
   - Accept: initialization is stable across imports; auth calls compile; no hardcoded credentials; missing config produces clear error without leaking values.
 - [ ] EX0.1-05 — fix(ex0): isolate auth subscription from form keystrokes
@@ -117,3 +117,5 @@ Total	Eight sub-exercises	55
 - EX0.1-02: Migrated all runtime JSX to TSX; strict plus unchecked-index and exact-optional checks enabled without skipLibCheck or suppressions. Typecheck and production build passed. Updated Vite to registry-verified 8.4.2; npm install and production audit report zero vulnerabilities. React 19 compatible types pinned. No lint/test scripts exist yet. Previous commit: 4f0ab49. Current task commit is recorded in Git history and the next progress entry.
 
 - EX0.1-03: Zod 4.6.7 strict credential/registration schemas and field-error mapping implemented. Four Node assertions passed for valid credentials, password whitespace preservation, invalid fields and registration. Typecheck/build passed. Requests will use this guard in EX0.1-07. EX0.1-02 remediation hash: d6a5b68. Previous commit: d6a5b68. Current task commit is recorded in Git history and the next progress entry.
+
+- EX0.1-04: Firebase 13.5.0 modular AuthService reuses one named app, supports credentials and preserved Google auth, guards token access. Zod validates missing configuration without echoing values; typecheck/build passed after fixing strict narrowing. Public reference config lives only in ignored ex0/.env. Real login has not run. Mock factory tests follow in EX0.1-08. Previous commit: caba537. Current task commit is recorded in Git history and the next progress entry.
