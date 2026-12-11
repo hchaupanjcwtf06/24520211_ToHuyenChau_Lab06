@@ -48,7 +48,7 @@ Exercise 1.2 — Express 5 Signing API & Multer security (p.11; p.25; p.33)
 - [x] EX1.2-01 — refactor(ex1): modernize Express and Mongoose async pipeline
   - Align Express 5/Mongoose 8; use one shared connection, remove error-first callbacks and obsolete flags; centralized error middleware maps validation errors to 400, unexpected errors to sanitized 500. Use native async rejection propagation.
   - Accept: no legacy callbacks/flags, rejected route promises reach middleware, no unhandled rejection.
-- [ ] EX1.2-02 — feat(ex1): enforce Firebase Bearer authentication
+- [x] EX1.2-02 — feat(ex1): enforce Firebase Bearer authentication
   - Reuse or implement verifyFirebaseToken using Firebase Admin verifyIdToken; type req.user; derive identity from verified claims, never trust submitted authorUid. Protect signing and post writes.
   - Accept: missing/malformed/invalid tokens return 401 before side effects; valid token reaches route; admin secrets server-only.
 - [ ] EX1.2-03 — feat(ex1): define indexed Mongoose post schema
@@ -122,3 +122,5 @@ Total	Eight sub-exercises	55
 - EX1.1-05: Raw File XHR PUT uses signed Content-Type, actual progress events, HTTP failure handling and AbortSignal; accessible upload form has labelled file/caption/progress and cancellation/finally reset. Typecheck, all ex1 tests and build passed including raw body/progress/500/abort. Full pipeline waits for backend tasks before EX1.1-06. Cloud PUT remains unverified pending configuration. Previous commit: 7556081. Current task commit is recorded in Git history and the next progress entry.
 
 - EX1.2-01: Express 5.3.0 and Mongoose 8.24.13 shared connection, bounded JSON and centralized sanitized errors implemented using Lab5 patterns. Async rejection/validation/malformed JSON tests, strict typecheck and production build passed. No obsolete flags/callbacks. SECURITY BLOCKER: npm audit reports vulnerable transitive MongoDB driver; awaiting student decision on mandated Mongoose 8 versus patched 9.13.4. No live database connection attempted. Previous commit: 2cf6b85. Current task commit is recorded in Git history and the next progress entry.
+
+- EX1.2-02: Typed req.user derives canonical uid/name from verified claims; missing/malformed/invalid tokens return 401 before side effects. Named Admin app validates project/credential file and verifyIdToken(token,true). Upgraded Admin to audit-recommended 14.6.0; requirement has no Admin major constraint. Strict typecheck, all ex1 tests and build passed; token tests use verifier fixtures, not real login. Previous commit: ee947fe. Current task commit is recorded in Git history and the next progress entry.
