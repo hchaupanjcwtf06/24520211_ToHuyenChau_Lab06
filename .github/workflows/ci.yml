@@ -1,0 +1,43 @@
+name: Lab06 verification
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab06-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Install isolated browser prerequisites
+        run: npm exec -w ex3 -- playwright install --with-deps chromium chrome
+      - name: Strict typecheck of every workspace
+        run: npm run typecheck
+      - name: Lint with zero warnings
+        run: npm run lint
+      - name: Build every workspace
+        run: npm run build
+      - name: Unit, API and actual MCP transport tests
+        run: npm test
+      - name: Headless controlled-service E2E
+        run: npm run test:e2e
+      - name: Automated route accessibility threshold
+        run: npm run check:a11y -w ex3
