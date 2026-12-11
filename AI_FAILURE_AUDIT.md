@@ -113,3 +113,7 @@ For each actual implementation failure, record date, exact prompt/context, fault
 - Actual failing results: expired-during-inspection metadata request returned 201 instead of 400; cancelled-during-JSON pipeline resolved and inserted instead of rejecting. Both tests failed before the fix.
 - Fix: revalidate the same live grant and its expiry after provider inspection, before repository/publish; recheck AbortSignal after token retrieval and before feed insertion. Already completed server writes cannot be undone by a client abort; the latter guard prevents stale UI insertion only.
 - Rerun: lint, ex1 strict typecheck, all 25 unit/API tests (1 optional DB skip) and production build passed. Remediation hash is recorded in the next task entry/Git history.
+
+## 2026-12-11 — Vite fixture environment option
+
+- EX3.1-07 copied programmatic InlineConfig envFile:false into defineConfig(UserConfig); TypeScript correctly rejected the unsupported property with TS2769. Read installed Vite declarations and used supported envDir:false, which prevents fixture .env loading. Strict typecheck, fixture production build and real headless smoke passed. Intentional temporary E2E assertion failed exit 1 and was removed before commit; clean smoke rerun passed. No image/video/trace captured.

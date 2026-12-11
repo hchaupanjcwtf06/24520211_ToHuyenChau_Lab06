@@ -1,0 +1,6 @@
+{
+  "name": "@lab06/ex3", "private": true, "type": "module",
+  "scripts": { "typecheck": "tsc --noEmit", "build": "tsc --noEmit && vite build", "serve:fixture": "vite --config vite.config.ts", "test:e2e": "playwright test" },
+  "dependencies": { "react": "19.3.1", "react-dom": "19.3.1" },
+  "devDependencies": { "@playwright/test": "1.66.0", "@types/node": "24.19.5", "@types/react": "19.3.3", "@types/react-dom": "19.3.0", "typescript": "5.9.3", "vite": "8.4.2" }
+}

@@ -6,7 +6,8 @@
     "ex0",
     "ex1",
     "ex2",
-    "ex2/packages/mcp-audit-server"
+    "ex2/packages/mcp-audit-server",
+    "ex3"
   ],
   "engines": {
     "node": ">=24.0.0"
@@ -16,7 +17,8 @@
     "build": "npm run build --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces",
     "lint": "eslint . --max-warnings 0",
-    "test": "npm run test -w ex0 -w ex1 -w ex2 -w @lab06/mcp-audit-server"
+    "test": "npm run test -w ex0 -w ex1 -w ex2 -w @lab06/mcp-audit-server",
+    "test:e2e": "npm run test:e2e -w ex3"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
