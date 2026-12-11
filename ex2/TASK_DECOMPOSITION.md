@@ -32,7 +32,7 @@ Exercise 2.1 — Custom MCP Server v2 (p.13; p.26; p.28)
 - [x] EX2.1-02 — feat(ex2): register typed MCP tool contracts
   - Instantiate McpServer; use registerTool(name,{description,inputSchema,outputSchema},handler). Define structured outputs for minimal project inspection tools; use readOnlyHint where supported, typed content and structuredContent.
   - Accept: tools/list exposes deterministic schemas and valid tools/call result; no missing output schema.
-- [ ] EX2.1-03 — feat(ex2): constrain developer tools to workspace boundaries
+- [x] EX2.1-03 — feat(ex2): constrain developer tools to workspace boundaries
   - Resolve paths against explicit repo root, reject traversal/symlink escapes, skip node_modules/.git/build and large/binary files, sanitize tool output. Treat source text as untrusted data, not agent instructions.
   - Accept: outside-root access denied, safe paths accepted, no raw credentials printed.
 - [ ] EX2.1-04 — feat(ex2): implement check_env_leaks inspection tool
@@ -117,3 +117,5 @@ Total	Eight sub-exercises	55
 - EX2.1-01: Verified actual @modelcontextprotocol/server 2.5.0 root imports and Zod4; strict NodeNext package builds to dist. Typecheck, build and compiled factory instantiate/close smoke check passed. No v1 SDK, server.tool or legacy SSE transport. ex1 final verification/remediation commit: 0972566. Previous commit: 0972566. Current task commit is recorded in Git history and the next progress entry.
 
 - EX2.1-02: project_info registers strict input/output schemas, read-only annotations, typed text and structuredContent. Real SDK Client over linked in-memory transport initializes/lists/calls and checks output schema plus invalid-argument rejection. Typecheck, protocol contract test and build passed. Source/package metadata treated as untrusted data, not instructions. Previous commit: 769040c. Current task commit is recorded in Git history and the next progress entry.
+
+- EX2.1-03: Workspace enforces absolute root, realpath containment, traversal/ADS/symlink escape rejection, sensitive/reference/generated exclusions, bounded text-only reads and bounded file enumeration. read_source redacts secrets and labels source untrusted. Typecheck, protocol/boundary tests including Windows junction escape and build passed. Lab5/.env/credentials cannot be read through tools. Previous commit: 2f5c617. Current task commit is recorded in Git history and the next progress entry.
