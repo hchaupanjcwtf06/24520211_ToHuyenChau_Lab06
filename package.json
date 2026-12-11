@@ -2,10 +2,18 @@
   "name": "lab06-24520211",
   "private": true,
   "type": "module",
-  "workspaces": ["ex0", "ex1", "ex2", "ex2/packages/mcp-audit-server"],
-  "engines": { "node": ">=24.0.0" },
+  "workspaces": [
+    "ex0",
+    "ex1",
+    "ex2",
+    "ex2/packages/mcp-audit-server"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "scripts": {
     "dev": "npm run dev -w ex0",
-    "build": "npm run build --workspaces --if-present"
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces"
   }
 }

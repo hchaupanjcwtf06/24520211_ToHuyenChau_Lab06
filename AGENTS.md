@@ -17,6 +17,8 @@ Read the nearest AGENTS.md before editing. More local rules refine these rules; 
 
 From this repository root, use Node 24 and `npm.cmd ci`. Never install inside the reference. Actual workspace commands:
 
+`npm.cmd run typecheck` checks every workspace (including API, QA browser fixture and MCP). It must fail on any package error; do not add --if-present to bypass a missing check.
+
 | Workspace | Checks | Local entry |
 | --- | --- | --- |
 | ex0 | `npm.cmd run typecheck -w ex0`, `npm.cmd test -w ex0`, `npm.cmd run build -w ex0` | `npm.cmd run dev -w ex0` (5173) |

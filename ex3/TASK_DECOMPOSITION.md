@@ -32,7 +32,7 @@ Exercise 3.1 — AGENTS.md standard & verification CI gates (p.15; p.27; p.33)
 - [x] EX3.1-02 — docs(ex3): scope agent rules for monorepo packages
   - Where packages exist, add meaningful local AGENTS.md overrides for web/API/MCP with specific test commands and write restrictions; don't duplicate root rules or invent packages.
   - Accept: nearest applicable rules are discoverable and consistent; if single-package repo, document root-only scoping and mark verified-existing if no change needed.
-- [ ] EX3.1-03 — chore(ex3): standardize strict typecheck scripts
+- [x] EX3.1-03 — chore(ex3): standardize strict typecheck scripts
   - Root npm run typecheck runs tsc --noEmit for all relevant packages, fails on any error; avoid skipping server or MCP. Align workspaces/scripts with actual lockfile.
   - Accept: clean code passes; temporary type-error fixture demonstrates nonzero exit then removed.
 - [ ] EX3.1-04 — chore(ex3): configure ESLint quality and security rules
@@ -109,3 +109,5 @@ Total	Eight sub-exercises	55
 - EX3.1-01: Finalized root governance with actual workspace setup/check commands, typed/runtime/semantic conventions, prohibited legacy patterns, API/storage boundaries, approved QA-only compiler exception, dependency blocker, exact patch approval and review ownership. Verified all referenced package check scripts exist and diff check passed. Initial minimal governance was established before EX0; this is its substantive finalization, counted once. Previous commit: a9b56d3. Current task commit is recorded in Git history and the next progress entry.
 
 - EX3.1-02: Added nearest-file web, upload/API, QA-host and MCP rules using real package paths and check commands. Rules refine shared export lifecycle, browser/server boundary, real service checks, human-only review, strict exception scope and protocol/inspection constraints. Reviewed consistency with parent rules; diff check passed. Documentation-only task; no fabricated runtime test claim. Previous commit: bd88d58. Current task commit is recorded in Git history and the next progress entry.
+
+- EX3.1-03: Root typecheck runs every workspace with no if-present bypass: web, upload/API, QA Node/browser and MCP. Full clean run passed. Temporary ex0 number-to-string error produced actual TS2322 and root exit 2; fixture removed with patch tool before staging. Actual command documented; no strict flags relaxed beyond previously authorized QA exception. Previous commit: 17a01b2. Current task commit is recorded in Git history and the next progress entry.
