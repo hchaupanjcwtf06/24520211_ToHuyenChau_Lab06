@@ -40,6 +40,6 @@ For each actual implementation failure, record date, exact prompt/context, fault
 - Faulty operation: one apply_patch request contained both `Delete File: ex1/server/storage.ts` and `Add File: ex1/server/storage.ts` for the same path.
 - Root cause: the patch tool rejects duplicate target operations. The whole patch was rejected before changing files.
 - Fix: overwrite the replacement file explicitly and use Update File operations for existing files; continue with typecheck and provider tests. No reference files affected.
-- Remediation commit/results: pending Cloudinary migration commit and checks.
+- Remediation commit/results: 1811d9e; strict typecheck, 13 ex1 tests and production build passed.
 
 - Related migration typecheck caught `allowed_formats: params.allowed_formats` widening to string while the signed browser contract requires literal `jpg,png,webp` (TS2322). Fixed by declaring that immutable parameter as a literal with `as const`; no unsafe cast or relaxed strict flag. Verify with the migration checks below.

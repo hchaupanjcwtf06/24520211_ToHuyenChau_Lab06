@@ -51,7 +51,7 @@ Exercise 1.2 — Express 5 Signing API & Multer security (p.11; p.25; p.33)
 - [x] EX1.2-02 — feat(ex1): enforce Firebase Bearer authentication
   - Reuse or implement verifyFirebaseToken using Firebase Admin verifyIdToken; type req.user; derive identity from verified claims, never trust submitted authorUid. Protect signing and post writes.
   - Accept: missing/malformed/invalid tokens return 401 before side effects; valid token reaches route; admin secrets server-only.
-- [ ] EX1.2-03 — feat(ex1): define indexed Mongoose post schema
+- [x] EX1.2-03 — feat(ex1): define indexed Mongoose post schema
   - authorUid, username, caption, mediaUrl required, timestamps:true; descending createdAt index and relevant compound author/date index. GET /api/v2/posts sorted newest first, lean, limit 20 per p.25.
   - Accept: schema rejects missing required fields; timestamps/index definitions present; query returns at most 20 in correct order.
 - [ ] EX1.2-04 — feat(ex1): issue scoped short-lived media signatures
@@ -134,3 +134,4 @@ Total	Eight sub-exercises	55
 - Do not claim a signed byte limit unsupported by the provider. Validate selection/signing size and verify actual provider bytes/format before metadata persistence; reject oversized/mismatched resources. Cloudinary preset documentation currently states no per-preset file-size limit.
 - Keep Mongoose 8 as explicitly chosen by student. npm audit transitive MongoDB driver critical vulnerability remains a documented blocker for production; no silent Mongoose 9 upgrade.
 - Earlier R2 implementation commits are real completed work superseded by this change; preserve history and update tests. Cloudinary migration is a meaningful additional commit, not counted as a fabricated planned task.
+- EX1.2-03: Required metadata-only schema, timestamps, descending createdAt and compound author/date indexes; canonical GET newest 20 uses lean. Typecheck, unit tests, isolated real MongoDB query/order/20-limit and IXSCAN compound query-plan test, and build passed. Test DB runs on an ephemeral loopback port/temp directory and is removed; Lab5 data untouched. Mongoose8 security blocker retained by student choice. Cloudinary migration commit 1811d9e. Previous commit: 1811d9e. Current task commit is recorded in Git history and the next progress entry.

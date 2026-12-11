@@ -6,6 +6,7 @@
     "dev": "vite --host 127.0.0.1 --port 5174",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:db": "node --env-file-if-exists=.env scripts/test-db.mjs",
     "build": "tsc --noEmit && vite build"
   },
   "dependencies": {
