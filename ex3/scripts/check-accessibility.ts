@@ -17,7 +17,11 @@ let chrome: Awaited<ReturnType<typeof launch>> | undefined;
 try {
   const address = server.httpServer?.address();
   if (!address || typeof address === 'string') throw new Error('Missing fixture server address.');
-  chrome = await launch({ chromePath: chromium.executablePath(), chromeFlags: ['--headless'] });
+  // Ubuntu GitHub runners restrict the user namespaces needed by downloaded
+  // Chromium's sandbox. This isolated CI browser only audits our local fixture.
+  const chromeFlags = ['--headless'];
+  if (process.platform === 'linux' && process.env.GITHUB_ACTIONS === 'true') chromeFlags.push('--no-sandbox');
+  chrome = await launch({ chromePath: chromium.executablePath(), chromeFlags });
   // Use the supported CLI process boundary: Lighthouse's optional library types
   // currently fail strict library checking. Our host stays strict and validates JSON.
   const require = createRequire(import.meta.url);

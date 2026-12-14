@@ -123,3 +123,10 @@ For each actual implementation failure, record date, exact prompt/context, fault
 - EX3.1-08 initially imported the Lighthouse Node API. Its declarations failed strict checking: TimelineFrame.mainFrameId includes undefined against LegacyTimelineFrame, plus missing LH namespace references.
 - Fix: use Lighthouse's verified official CLI (`--output=json --output-path=stdout --no-save-assets --disable-full-page-screenshot`) through bounded execFile, validate stdout with Zod, retain all ex3 strict flags and library checks. No cast, suppression, extra compiler exception or report file.
 - Actual check returned accessibility 100/100 and no failed audit IDs for the controlled signed-out route; this is not full WCAG compliance. Build/typecheck/lint and E2E results follow the task entry.
+
+## 2026-12-14 - Hosted Lighthouse Chrome startup
+
+- Context: user reported failed GitHub Actions run 48750384502 at commit 985a2ec. All preceding verification gates passed; Lighthouse failed with `waiting for dynamic debugging port in chrome-err.log`.
+- Faulty configuration: standalone chrome-launcher received only `chromeFlags: ['--headless']`; unlike the E2E browser, this downloaded Chromium still required Linux sandbox support. Ubuntu 24.04 user-namespace restrictions are the suspected startup cause; the screenshot does not include Chromium stderr.
+- Fix: add `--no-sandbox` only when platform is Linux and GITHUB_ACTIONS=true, for the isolated local fixture audit. Keep the 95 accessibility threshold and every CI gate.
+- Verified locally: ex3 typecheck/build, root lint, 8 Chromium E2E and Lighthouse accessibility 100 with no failed audits; git diff checks run before commit. Hosted Linux confirmation follows the fix push; no hosted success claimed yet. Remediation hash is reported after commit.
